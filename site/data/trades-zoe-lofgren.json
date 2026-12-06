@@ -1,0 +1,4 @@
+[
+{"investor":"zoe-lofgren","owner":"JT","asset":"Lynwood Unified School District GO Bonds","ticker":"","assetType":"GS","txType":"S","action":"sell","instrument":"other","txDate":"2025-12-11","notifDate":"2026-01-05","filed":"2026-01-06","lagDays":26,"amountLow":100001.0,"amountHigh":250000.0,"amountText":"$100,001 - $250,000","status":"New","docId":"20033738","docUrl":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033738.pdf","id":"20033738-2"},
+{"investor":"zoe-lofgren","owner":"JT","asset":"California State Public Works Board Lease Revenue Bonds, Ser. D","ticker":"","assetType":"GS","txType":"S","action":"sell","instrument":"other","txDate":"2025-12-11","notifDate":"2026-01-05","filed":"2026-01-06","lagDays":26,"amountLow":1001.0,"amountHigh":15000.0,"amountText":"$1,001 - $15,000","status":"New","docId":"20033738","docUrl":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033738.pdf","id":"20033738-1"}
+]

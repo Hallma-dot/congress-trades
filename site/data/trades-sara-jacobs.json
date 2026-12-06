@@ -1,0 +1,4 @@
+[
+{"investor":"sara-jacobs","owner":"Self","asset":"QUALCOMM Incorporated - Common Stock","ticker":"QCOM","assetType":"ST","txType":"S (partial)","action":"sell","instrument":"stock","txDate":"2026-05-07","notifDate":"2026-05-07","filed":"2026-05-20","lagDays":13,"amountLow":500001.0,"amountHigh":1000000.0,"amountText":"$500,001 - $1,000,000","status":"New","docId":"20034498","docUrl":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034498.pdf","id":"20034498-2"},
+{"investor":"sara-jacobs","owner":"Self","asset":"QUALCOMM Incorporated - Common Stock","ticker":"QCOM","assetType":"ST","txType":"S (partial)","action":"sell","instrument":"stock","txDate":"2026-05-06","notifDate":"2026-05-06","filed":"2026-05-20","lagDays":14,"amountLow":500001.0,"amountHigh":1000000.0,"amountText":"$500,001 - $1,000,000","status":"New","docId":"20034498","docUrl":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034498.pdf","id":"20034498-1"}
+]

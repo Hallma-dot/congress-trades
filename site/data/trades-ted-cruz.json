@@ -1,0 +1,4 @@
+[
+{"investor":"ted-cruz","owner":"SP","asset":"Goldman Sachs Group, Inc.","ticker":"GS","assetType":"ST","txType":"S (partial)","action":"sell","instrument":"stock","txDate":"2026-11-11","filed":"2026-11-20","lagDays":9,"amountLow":250001.0,"amountHigh":500000.0,"amountText":"$250,001 - $500,000","status":"New","docId":"f0f7eba0-ca09-4b80-a97b-64b6dafb835e","docUrl":"https://efdsearch.senate.gov/search/view/ptr/f0f7eba0-ca09-4b80-a97b-64b6dafb835e/","id":"f0f7eba0-1"},
+{"investor":"ted-cruz","owner":"SP","asset":"Goldman Sachs Group, Inc.","ticker":"GS","assetType":"ST","txType":"S (partial)","action":"sell","instrument":"stock","txDate":"2025-11-11","filed":"2025-11-12","lagDays":1,"amountLow":100001.0,"amountHigh":250000.0,"amountText":"$100,001 - $250,000","status":"New","docId":"4290febc-6042-4538-a193-08a9f941647c","docUrl":"https://efdsearch.senate.gov/search/view/ptr/4290febc-6042-4538-a193-08a9f941647c/","id":"4290febc-1"}
+]

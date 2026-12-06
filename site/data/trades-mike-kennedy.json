@@ -1,0 +1,3 @@
+[
+{"investor":"mike-kennedy","owner":"Self","asset":"Berkshire Hathaway Inc. New Common Stock","ticker":"BRK.B","assetType":"ST","txType":"P","action":"buy","instrument":"stock","txDate":"2025-05-09","notifDate":"2025-06-20","filed":"2025-06-20","lagDays":42,"amountLow":1001.0,"amountHigh":15000.0,"amountText":"$1,001 - $15,000","status":"New","docId":"20030542","docUrl":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20030542.pdf","id":"20030542-1"}
+]

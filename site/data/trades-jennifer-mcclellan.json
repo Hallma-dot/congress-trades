@@ -1,0 +1,4 @@
+[
+{"investor":"jennifer-mcclellan","owner":"Self","asset":"Verizon Communications Inc. Common Stock","ticker":"VZ","assetType":"ST","txType":"S (partial)","action":"sell","instrument":"stock","txDate":"2026-11-19","notifDate":"2026-11-19","filed":"2026-11-20","lagDays":1,"amountLow":50001.0,"amountHigh":100000.0,"amountText":"$50,001 - $100,000","status":"New","docId":"20036883","docUrl":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036883.pdf","id":"20036883-1"},
+{"investor":"jennifer-mcclellan","owner":"Self","asset":"Verizon Communications Inc. Common Stock","ticker":"VZ","assetType":"ST","txType":"S (partial)","action":"sell","instrument":"stock","txDate":"2026-04-07","notifDate":"2026-04-07","filed":"2026-04-16","lagDays":9,"amountLow":100001.0,"amountHigh":250000.0,"amountText":"$100,001 - $250,000","status":"New","docId":"20034311","docUrl":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034311.pdf","id":"20034311-1"}
+]

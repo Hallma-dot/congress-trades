@@ -1,0 +1,75 @@
+name: Update trades and publish site
+
+on:
+  schedule:
+    # 12:23 pm and 6:23 pm US Eastern standard time, Monday to Friday.
+    # GitHub reads cron in UTC, so in summer these run an hour later in Eastern time.
+    - cron: "23 17,23 * * 1-5"
+  workflow_dispatch:      # "Run workflow" button on the Actions tab
+  push:
+    branches: [main]      # republish when you change the page or settings
+
+permissions:
+  contents: write         # commit new trade data
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-and-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Check for new filings (House Clerk, Senate eFD, SEC EDGAR)
+        if: github.event_name != 'push'
+        shell: bash
+        env:
+          # The SEC asks automated clients for a contact email. Add it as a repository secret
+          # named SEC_CONTACT (Settings > Secrets and variables > Actions).
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr > /dev/null
+          pip install -r requirements.txt
+          python pipeline/update.py --config pipeline/investors.json --data-dir site/data > summary.json
+          cat summary.json
+
+      - name: Save new trades to the repository
+        if: github.event_name != 'push'
+        shell: bash
+        run: |
+          new=$(python -c "import json; print(json.load(open('summary.json'))['new_trades'])")
+          # Any change in site/data is kept: new trades, the daily performance update, the member list.
+          # GitHub turns off scheduled workflows after 60 days with no commits, so a quiet stretch
+          # still records a check at least every 25 days.
+          age=$(( $(date +%s) - $(git log -1 --format=%ct) ))
+          if [ -n "$(git status --porcelain site/data)" ] || [ "$age" -gt $((25 * 24 * 3600)) ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add site/data
+            if [ "$new" != "0" ]; then msg="Add $new new trade(s)"; else msg="Update data"; fi
+            git commit --allow-empty -m "$msg" && git push
+          fi
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

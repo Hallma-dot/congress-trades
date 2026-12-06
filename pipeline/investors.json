@@ -1,0 +1,225 @@
+{
+  "schedule": "New reports are checked for automatically twice each weekday, at 12:23 pm and 6:23 pm Eastern.",
+  "investors": [
+    {
+      "id": "nancy-pelosi",
+      "name": "Nancy Pelosi",
+      "role": "U.S. Representative, California (D)",
+      "source": "house_ptr",
+      "match": {
+        "last": "Pelosi",
+        "first": "Nancy"
+      },
+      "since": 2019,
+      "note": "Nearly all reported trades are by her spouse, Paul Pelosi (owner code SP).",
+      "group": "house",
+      "short": "Pelosi"
+    },
+    {
+      "id": "ro-khanna",
+      "name": "Ro Khanna",
+      "short": "Khanna",
+      "group": "house",
+      "role": "U.S. Representative, California (D)",
+      "source": "house_ptr",
+      "match": {
+        "last": "Khanna",
+        "first": "Rohit",
+        "state": "CA"
+      },
+      "since": 2025,
+      "note": "Nearly all his trades are for his spouse or dependent children. His reports are paper scans read by OCR, so check rows marked “Read by OCR” against the original."
+    },
+    {
+      "id": "gil-cisneros",
+      "name": "Gil Cisneros",
+      "short": "Cisneros",
+      "group": "house",
+      "role": "U.S. Representative, California (D)",
+      "source": "house_ptr",
+      "match": {
+        "last": "Cisneros",
+        "first": "Gilbert",
+        "state": "CA"
+      },
+      "since": 2025
+    },
+    {
+      "id": "michael-mccaul",
+      "name": "Michael McCaul",
+      "short": "McCaul",
+      "group": "house",
+      "role": "U.S. Representative, Texas (R)",
+      "source": "house_ptr",
+      "match": {
+        "last": "McCaul",
+        "first": "Michael",
+        "state": "TX"
+      },
+      "since": 2025,
+      "note": "Nearly all his trades are for his spouse. His reports are paper scans read by OCR, so check rows marked “Read by OCR” against the original."
+    },
+    {
+      "id": "richard-blumenthal",
+      "name": "Richard Blumenthal",
+      "short": "Blumenthal",
+      "group": "senate",
+      "role": "U.S. Senator, Connecticut (D)",
+      "source": "senate_ptr",
+      "match": {
+        "last": "Blumenthal",
+        "first": "Richard"
+      },
+      "since": 2025,
+      "note": "One of the most active traders in Congress: 640 trades in reports filed from Dec 6, 2025 to Dec 5, 2026. Most are on paper reports, mostly his spouse’s private real-estate partnerships, which have no ticker; those are read by OCR, so check rows marked “Read by OCR” against the original."
+    },
+    {
+      "id": "april-mcclain-delaney",
+      "name": "April McClain Delaney",
+      "short": "Delaney",
+      "group": "house",
+      "role": "U.S. Representative, Maryland (D)",
+      "source": "house_ptr",
+      "match": {
+        "last": "Delaney",
+        "first": "April",
+        "state": "MD"
+      },
+      "since": 2025
+    },
+    {
+      "id": "julia-letlow",
+      "name": "Julia Letlow",
+      "short": "Letlow",
+      "group": "house",
+      "role": "U.S. Representative, Louisiana (R)",
+      "source": "house_ptr",
+      "match": {
+        "last": "Letlow",
+        "first": "Julia",
+        "state": "LA"
+      },
+      "since": 2025
+    },
+    {
+      "id": "dave-mccormick",
+      "name": "Dave McCormick",
+      "short": "McCormick",
+      "group": "senate",
+      "role": "U.S. Senator, Pennsylvania (R)",
+      "source": "senate_ptr",
+      "match": {
+        "last": "McCormick",
+        "first": "David"
+      },
+      "since": 2025,
+      "note": "One of the most active traders in Congress: 238 trades in reports filed from Dec 6, 2025 to Dec 5, 2026."
+    },
+    {
+      "id": "john-boozman",
+      "name": "John Boozman",
+      "short": "Boozman",
+      "group": "senate",
+      "role": "U.S. Senator, Arkansas (R)",
+      "source": "senate_ptr",
+      "match": {
+        "last": "Boozman",
+        "first": "John"
+      },
+      "since": 2025,
+      "note": "One of the most active traders in Congress: 212 trades in reports filed from Dec 6, 2025 to Dec 5, 2026, counting the 37 restated in amended reports once."
+    },
+    {
+      "id": "kevin-hern",
+      "name": "Kevin Hern",
+      "short": "Hern",
+      "group": "senate",
+      "role": "U.S. Senator, Oklahoma (R); U.S. Representative until Nov 2026",
+      "source": "house_ptr",
+      "match": {
+        "last": "Hern",
+        "first": "Kevin",
+        "state": "OK"
+      },
+      "since": 2025,
+      "alsoSources": [
+        "senate_ptr"
+      ],
+      "note": "All his trades so far were filed while he was in the House. He became a senator on Nov 30, 2026, so his later reports come from the Senate."
+    },
+    {
+      "id": "julie-johnson",
+      "name": "Julie Johnson",
+      "short": "Johnson",
+      "group": "house",
+      "role": "U.S. Representative, Texas (D)",
+      "source": "house_ptr",
+      "match": {
+        "last": "Johnson",
+        "first": "Julie",
+        "state": "TX"
+      },
+      "since": 2025
+    }
+  ],
+  "houseAll": {
+    "since": 2025,
+    "group": "house",
+    "about": "Every House member who has filed a Periodic Transaction Report since this year is tracked automatically (found in the House index and named from the public congress-legislators list). Members listed above keep their own settings and notes."
+  },
+  "senateAll": {
+    "since": 2025,
+    "group": "senate",
+    "about": "The same for the Senate: every senator who has filed a Periodic Transaction Report since this year (found with the Senate's own search of its eFD site)."
+  },
+  "tickerAliases": {
+    "Roblox Corporation": "RBLX"
+  },
+  "groups": [
+    {
+      "id": "house",
+      "name": "U.S. House"
+    },
+    {
+      "id": "senate",
+      "name": "U.S. Senate"
+    }
+  ],
+  "later": {
+    "about": "Set aside for a later upgrade. The update ignores this section. To track a fund manager again, move its entry into \"investors\" and its group into \"groups\"; the next update rebuilds its holdings and trades from SEC EDGAR (needs SEC_CONTACT).",
+    "investors": [
+      {
+        "id": "warren-buffett",
+        "name": "Warren Buffett",
+        "short": "Buffett",
+        "group": "funds",
+        "role": "Berkshire Hathaway (chairman; CEO until the end of 2025)",
+        "source": "sec_13f",
+        "sec": {
+          "cik": 1067983
+        },
+        "form4": true,
+        "since": 2019,
+        "ownerLabel": "Berkshire Hathaway",
+        "note": "Berkshire Hathaway's holdings as it reports them each quarter (13F), and its trades as a 10% owner (Form 4). Some positions are picked by Berkshire's other investment managers."
+      }
+    ],
+    "groups": [
+      {
+        "id": "funds",
+        "name": "Fund managers"
+      }
+    ]
+  },
+  "ranking": {
+    "basis": "Trades disclosed in Periodic Transaction Reports filed from Dec 6, 2025 to Dec 5, 2026, House and Senate, members serving on Dec 6, 2026. Paper reports were counted by OCR.",
+    "next": [
+      "David Taylor (House, OH) 193",
+      "Tommy Tuberville (Senate, AL) 193",
+      "Harriet Hageman (House, WY) 179"
+    ],
+    "excluded": [
+      "Alan Armstrong (Senate, OK) 731: left the Senate on Nov 30, 2026"
+    ]
+  }
+}

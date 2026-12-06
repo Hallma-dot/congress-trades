@@ -1,0 +1,4 @@
+[
+{"investor":"scott-desjarlais","owner":"Self","asset":"United Parcel Service, Inc. Common Stock","ticker":"UPS","assetType":"ST","txType":"S","action":"sell","instrument":"stock","txDate":"2025-10-28","notifDate":"2025-10-30","filed":"2025-11-18","lagDays":21,"amountLow":15001.0,"amountHigh":50000.0,"amountText":"$15,001 - $50,000","status":"New","docId":"20033490","docUrl":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20033490.pdf","id":"20033490-2"},
+{"investor":"scott-desjarlais","owner":"Self","asset":"Pepsico, Inc.","ticker":"PEP","assetType":"ST","txType":"S","action":"sell","instrument":"stock","txDate":"2025-10-28","notifDate":"2025-10-30","filed":"2025-11-18","lagDays":21,"amountLow":1001.0,"amountHigh":15000.0,"amountText":"$1,001 - $15,000","status":"New","docId":"20033490","docUrl":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20033490.pdf","id":"20033490-1"}
+]

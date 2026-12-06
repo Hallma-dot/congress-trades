@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+summary.json
+.DS_Store
+.sec-contact

@@ -1,0 +1,6 @@
+# Reads the House PDFs when poppler's pdftotext is not installed.
+pdfplumber>=0.11
+# Reading scanned (paper) reports with OCR also needs the tesseract and pdftoppm programs:
+#   Mac: brew install tesseract poppler    Linux: apt-get install tesseract-ocr poppler-utils
+numpy>=1.24
+Pillow>=10

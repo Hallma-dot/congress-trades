@@ -1,0 +1,4 @@
+[
+{"investor":"david-rouzer","owner":"Self","asset":"Boeing Company","ticker":"BA","assetType":"ST","txType":"S","action":"sell","instrument":"stock","txDate":"2025-12-09","notifDate":"2025-12-09","filed":"2026-01-07","lagDays":29,"amountLow":1001.0,"amountHigh":15000.0,"amountText":"$1,001 - $15,000","comment":"Sold at a $1,440 loss.","status":"Amended","docId":"20033759","docUrl":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033759.pdf","id":"20033759-1"},
+{"investor":"david-rouzer","owner":"Self","asset":"Boeing Company","ticker":"BA","assetType":"ST","txType":"S","action":"sell","instrument":"stock","txDate":"2025-12-09","notifDate":"2025-12-09","filed":"2026-01-07","lagDays":29,"amountLow":1001.0,"amountHigh":15000.0,"amountText":"$1,001 - $15,000","status":"New","docId":"20033758","docUrl":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20033758.pdf","id":"20033758-1","supersededBy":"20033759"}
+]

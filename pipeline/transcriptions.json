@@ -1,0 +1,144 @@
+{
+  "about": "Reports that OCR could not read (handwritten forms, letters), transcribed from the scans by Claude, an AI model. The update uses an entry only while the report is otherwise unread. Each trade made from one is marked on the dashboard, with a link to the original. rows: owner (SP spouse, JT joint, DC dependent child; blank for the member), asset as written, ticker (only when certain), kind (stock, fund, bond, crypto, private), type (P purchase, S sale, S (partial), E exchange), date and notified (YYYY-MM-DD), amount (the form's column letter, A = $1,001-$15,000 to J = over $50,000,000), page (in the PDF). withdraws / replaces: ids of trades the report takes back or corrects. copyOf: the report repeats an earlier one. nothing: the form says there is nothing to report.",
+  "by": "Claude",
+  "reports": {
+    "8220731": {
+      "member": "keith-self", "filed": "2025-01-23",
+      "note": "The PDF holds pages 1 and 3 of 3; page 2 is not in it.",
+      "rows": [
+        {"owner": "SP", "asset": "AT&T Inc", "ticker": "T", "kind": "stock", "type": "S", "date": "2025-01-10", "notified": "2025-01-10", "amount": "A", "page": 1},
+        {"owner": "SP", "asset": "Genuine Parts Co", "ticker": "GPC", "kind": "stock", "type": "P", "date": "2025-01-10", "notified": "2025-01-10", "amount": "A", "page": 1},
+        {"owner": "SP", "asset": "Merck & Co., Inc.", "ticker": "MRK", "kind": "stock", "type": "S", "date": "2025-01-10", "notified": "2025-01-10", "amount": "A", "page": 1},
+        {"owner": "SP", "asset": "NVIDIA Corp", "ticker": "NVDA", "kind": "stock", "type": "P", "date": "2025-01-10", "notified": "2025-01-10", "amount": "A", "page": 1},
+        {"owner": "SP", "asset": "PepsiCo Inc", "ticker": "PEP", "kind": "stock", "type": "P", "date": "2025-01-10", "notified": "2025-01-10", "amount": "A", "page": 2}
+      ]
+    },
+    "8220764": {
+      "member": "adrian-smith", "filed": "2025-02-13",
+      "rows": [
+        {"asset": "Carter Baldwin", "type": "P", "date": "2025-01-14", "notified": "2025-01-14", "amount": "A", "page": 1, "comment": "As written; the form gives no other detail."}
+      ]
+    },
+    "8220770": {
+      "member": "brad-sherman", "filed": "2025-02-25",
+      "note": "A letter: the report of February 20, 2025 (a purchase of U.S. Treasury bonds on February 19) was filed in error, because the purchase did not take place.",
+      "withdraws": ["8220768-1"]
+    },
+    "8220780": {
+      "member": "brad-sherman", "filed": "2025-03-03",
+      "rows": [
+        {"asset": "U.S. Treasury Bonds", "kind": "bond", "type": "P", "date": "2025-03-03", "notified": "2025-03-03", "amount": "A", "page": 1,
+         "comment": "Filer note: the U.S. Treasury bonds listed are U.S. Treasury I Bonds."}
+      ]
+    },
+    "8220796": {
+      "member": "vicente-gonzalez", "filed": "2025-03-13",
+      "rows": [
+        {"asset": "HSBC Holdings PLC", "ticker": "HSBC", "kind": "stock", "type": "S", "date": "2025-02-27", "notified": "2025-02-27", "amount": "B", "page": 1, "comment": "Written as \"650 HSBC Holdings PLC\" (650 shares)."},
+        {"asset": "Tesla Common Stock", "ticker": "TSLA", "kind": "stock", "type": "P", "date": "2025-03-04", "notified": "2025-03-04", "amount": "B", "page": 1},
+        {"asset": "Tesla Common Stock", "ticker": "TSLA", "kind": "stock", "type": "P", "date": "2025-03-12", "notified": "2025-03-12", "amount": "C", "page": 1}
+      ]
+    },
+    "8220828": {
+      "member": "jamie-raskin", "filed": "2025-04-09",
+      "rows": [
+        {"asset": "AT&T", "ticker": "T", "kind": "stock", "type": "S", "date": "2024-11-13", "notified": "2025-04-09", "amount": "A", "page": 1}
+      ]
+    },
+    "8220845": {
+      "member": "vicente-gonzalez", "filed": "2025-04-30",
+      "rows": [
+        {"asset": "Apple Inc Common Stock", "ticker": "AAPL", "kind": "stock", "type": "P", "date": "2025-04-03", "notified": "2025-04-03", "amount": "D", "page": 1},
+        {"asset": "Apple Inc Common Stock", "ticker": "AAPL", "kind": "stock", "type": "S", "date": "2025-04-07", "notified": "2025-04-07", "amount": "C", "page": 1}
+      ]
+    },
+    "8221212": {
+      "member": "lisa-mcclain", "filed": "2025-10-23",
+      "note": "A letter adding ten of her husband's trades (from a tax-deferred account) to the report filed August 13, 2025, with a form page listing six of them. The other eleven pages print the electronic report filed October 22, 2025, which is read from that filing.",
+      "rows": [
+        {"owner": "SP", "asset": "BigBear.ai, Inc. Common Stock", "ticker": "BBAI", "kind": "stock", "type": "P", "date": "2025-07-10", "notified": "2025-08-11", "amount": "B", "page": 2},
+        {"owner": "SP", "asset": "NuScale Power Corporation Class A Common Stock", "ticker": "SMR", "kind": "stock", "type": "P", "date": "2025-07-09", "notified": "2025-08-11", "amount": "B", "page": 2},
+        {"owner": "SP", "asset": "NuScale Power Corporation Class A Common Stock", "ticker": "SMR", "kind": "stock", "type": "P", "date": "2025-07-08", "notified": "2025-08-11", "amount": "B", "page": 3},
+        {"owner": "SP", "asset": "NVIDIA Corporation Common Stock", "ticker": "NVDA", "kind": "stock", "type": "S", "date": "2025-06-26", "notified": "2025-08-11", "amount": "C", "page": 3},
+        {"owner": "SP", "asset": "Palantir Technologies Inc. Class A Common Stock", "ticker": "PLTR", "kind": "stock", "type": "S (partial)", "date": "2025-06-02", "notified": "2025-08-11", "amount": "C", "page": 3},
+        {"owner": "SP", "asset": "Palantir Technologies Inc. Class A Common Stock", "ticker": "PLTR", "kind": "stock", "type": "S (partial)", "date": "2025-06-11", "notified": "2025-08-11", "amount": "C", "page": 3},
+        {"owner": "SP", "asset": "Palantir Technologies Inc. Class A Common Stock", "ticker": "PLTR", "kind": "stock", "type": "S (partial)", "date": "2025-06-26", "notified": "2025-08-11", "amount": "D", "page": 3},
+        {"owner": "SP", "asset": "Rigetti Computing, Inc. Common Stock", "ticker": "RGTI", "kind": "stock", "type": "P", "date": "2025-07-17", "notified": "2025-08-11", "amount": "B", "page": 3},
+        {"owner": "SP", "asset": "Taiwan Semiconductor Manufacturing Company Ltd.", "ticker": "TSM", "kind": "stock", "type": "S (partial)", "date": "2025-06-26", "notified": "2025-08-11", "amount": "C", "page": 3},
+        {"owner": "SP", "asset": "Tesla, Inc. Common Stock", "ticker": "TSLA", "kind": "stock", "type": "S", "date": "2025-06-02", "notified": "2025-08-11", "amount": "B", "page": 3}
+      ]
+    },
+    "8221238": {
+      "member": "adrian-smith", "filed": "2025-11-14",
+      "rows": [
+        {"asset": "Bitcoin", "kind": "crypto", "type": "P", "date": "2025-10-17", "amount": "A", "page": 1}
+      ]
+    },
+    "8221276": {
+      "member": "nicole-malliotakis", "filed": "2025-12-19",
+      "rows": [
+        {"asset": "Treasury Bills", "kind": "bond", "type": "S", "date": "2025-12-19", "notified": "2025-12-19", "amount": "A", "page": 1},
+        {"asset": "Chipotle", "ticker": "CMG", "kind": "stock", "type": "S", "date": "2025-12-19", "notified": "2025-12-19", "amount": "A", "page": 1},
+        {"asset": "Flagstar", "ticker": "FLG", "kind": "stock", "type": "S", "date": "2025-12-19", "notified": "2025-12-19", "amount": "A", "page": 1},
+        {"asset": "Icahn Bonds", "kind": "bond", "type": "P", "date": "2025-12-19", "notified": "2025-12-19", "amount": "B", "page": 1, "comment": "Written as \"Ichan Bonds\"."}
+      ]
+    },
+    "8221287": {
+      "member": "nicole-malliotakis", "filed": "2026-01-07",
+      "rows": [
+        {"asset": "U.S. Treasury Bill", "kind": "bond", "type": "P", "date": "2025-12-24", "notified": "2025-12-26", "amount": "D", "page": 1}
+      ]
+    },
+    "9115549": {
+      "member": "adrian-smith", "filed": "2025-07-24",
+      "rows": [
+        {"asset": "Carter Baldwin", "type": "P", "date": "2025-07-14", "amount": "B", "page": 1, "comment": "As written; the form gives no other detail."}
+      ]
+    },
+    "9115623": {
+      "member": "hal-rogers", "filed": "2025-08-27",
+      "nothing": true,
+      "note": "Handwritten: \"Nothing to Report for July 2025\"."
+    },
+    "9115686": {
+      "member": "keith-self", "filed": "2025-10-14",
+      "rows": [
+        {"asset": "Leidos Holdings, Inc", "ticker": "LDOS", "kind": "stock", "type": "S", "date": "2025-10-07", "notified": "2025-10-14", "amount": "A", "page": 1}
+      ]
+    },
+    "9115808": {
+      "member": "hal-rogers", "filed": "2026-05-08",
+      "rows": [
+        {"asset": "State Street SPDR ETF", "kind": "fund", "type": "P", "date": "2026-03-31", "amount": "A", "page": 1,
+         "comment": "Written as \"Buy St Str Spdr ETF @ 74.93\"; the form does not say which SPDR fund."}
+      ]
+    },
+    "9116197": {
+      "member": "keith-self", "filed": "2026-06-30",
+      "copyOf": "8220731",
+      "note": "The same five trades of January 10, 2025 as the report filed January 23, 2025, filed again (both pages, marked Initial Report)."
+    },
+    "9116217": {
+      "member": "nicole-malliotakis", "filed": "2026-07-14",
+      "rows": [
+        {"asset": "U.S. Treasury Bill", "kind": "bond", "type": "P", "date": "2026-06-25", "notified": "2026-07-07", "amount": "D", "page": 1}
+      ]
+    },
+    "9116249": {
+      "member": "tom-cole", "filed": "2026-07-21",
+      "rows": [
+        {"asset": "Cole, Hargrave, Snodgrass & Associates (CHS) stock", "kind": "private", "type": "S", "date": "2026-06-30", "notified": "2026-07-07", "amount": "B", "page": 1,
+         "comment": "Written as \"CHS Stock (Private)\", with the firm's name above it."}
+      ]
+    },
+    "f8c167e9-090d-471d-81c9-f8c7366420d1": {
+      "member": "richard-blumenthal", "filed": "2025-10-02",
+      "note": "A letter from his counsel amending the report filed September 12, 2025: the transaction on page 1, line 7 (under Peter L. Malkin Family 2000 LLC) should read as below.",
+      "replaces": ["e08ef39c-6"],
+      "rows": [
+        {"owner": "SP", "asset": "Sera Prognostics Inc-A (Stock)", "ticker": "SERA", "kind": "stock", "type": "S", "date": "2025-08-14", "amount": "A", "page": 1,
+         "description": "Held through Peter L. Malkin Family 2000 LLC"}
+      ]
+    }
+  }
+}

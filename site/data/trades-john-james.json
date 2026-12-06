@@ -1,0 +1,3 @@
+[
+{"investor":"john-james","owner":"SP","asset":"Space Exploration Technologies Corp.","ticker":"SPCX","assetType":"OT","txType":"P","action":"buy","instrument":"other","txDate":"2026-06-12","notifDate":"2026-06-12","filed":"2026-07-12","lagDays":30,"amountLow":15001.0,"amountHigh":50000.0,"amountText":"$15,001 - $50,000","description":"Purchase of SPCX public stock.","status":"New","docId":"20034949","docUrl":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034949.pdf","id":"20034949-1"}
+]
