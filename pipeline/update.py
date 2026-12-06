@@ -303,7 +303,7 @@ def link_amendments(trades):
         groups.setdefault(key(t), []).append(t)
     for order in groups.values():
         for t in order:
-            if t["status"] != "Amended":
+            if t["status"] != "Amended" or t.get("transcribed"): # a transcribed correction names the trades it replaces
                 continue
             for o in order:
                 if o is not t and o["filed"] <= t["filed"] and o["docId"] != t["docId"] and "supersededBy" not in o:
