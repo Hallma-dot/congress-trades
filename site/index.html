@@ -237,7 +237,13 @@ code{overflow-wrap:anywhere}
 #perfSvg:focus-visible{outline-offset:6px}
 @media(max-width:600px){.drill{padding:8px 12px 6px}.drill .cols2{grid-template-columns:1fr}}
 @media(forced-colors:active){.drill{border:1px solid CanvasText}.pf-copy,.pf-spy{stroke:CanvasText}}
+/* light/dark switch: follows the device until chosen; choosing the device's own mode follows it again */
+.theme-b{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--sh)}
+.theme-b:hover{border-color:var(--axis)}.theme-b:focus-visible{outline:2px solid var(--buy);outline-offset:2px}
+.theme-b svg{width:18px;height:18px}
+@media(max-width:600px){.top{position:relative}.theme-b{position:absolute;right:var(--px);top:max(10px,env(safe-area-inset-top))}}
 </style>
+<script>try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) { /* storage blocked: follow the device */ }</script>
 </head>
 <body>
 <header class="top">
@@ -246,8 +252,34 @@ code{overflow-wrap:anywhere}
   <span class="live" id="live" role="status"><i aria-hidden="true"></i><span id="liveText">Loading the latest filings…</span></span>
   <label for="who" class="who-l"><span class="lbl">Member</span><select id="who"></select></label>
   <label class="per sortp" title="Order of the member menu"><span class="sort-k">Sort:</span><span id="sortFace">Beat the market</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><select id="whoSort" aria-label="Order of the member menu"><option value="beat">Beat the market: by how far a copy of their stock trades beat the S&amp;P 500</option><option value="active">Most active: by trades reported in the last 12 months</option></select></label>
+  <button type="button" class="theme-b" id="themeBtn" aria-label="Switch to dark mode" title="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/><g class="i-sun" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
  </div>
 </header>
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById('themeBtn');
+  const device = matchMedia('(prefers-color-scheme: dark)');
+  const metas = [...document.querySelectorAll('meta[name=theme-color]')];
+  const bg = { light: '#f3f6f4', dark: '#07130d' };
+  const show = () => {
+    const chosen = root.dataset.theme, now = chosen || (device.matches ? 'dark' : 'light'), next = now === 'dark' ? 'light' : 'dark';
+    btn.querySelector('.i-moon').toggleAttribute('hidden', now === 'dark');
+    btn.querySelector('.i-sun').toggleAttribute('hidden', now !== 'dark');
+    btn.title = btn.ariaLabel = `Switch to ${next} mode`;
+    btn.setAttribute('aria-label', btn.title);
+    metas.forEach((m, i) => m.content = chosen ? bg[chosen] : (i ? bg.dark : bg.light));
+  };
+  btn.addEventListener('click', () => {
+    const next = (root.dataset.theme || (device.matches ? 'dark' : 'light')) === 'dark' ? 'light' : 'dark';
+    const follow = next === (device.matches ? 'dark' : 'light');   // back to the device's own mode: follow it again
+    if (follow) delete root.dataset.theme; else root.dataset.theme = next;
+    try { follow ? localStorage.removeItem('theme') : localStorage.setItem('theme', next); } catch (e) { /* not kept */ }
+    show();
+  });
+  device.addEventListener('change', show);
+  show();
+})();
+</script>
 
 <nav class="tabs" id="tabs" aria-label="Sections">
  <div class="tabrow" id="tabrow">
