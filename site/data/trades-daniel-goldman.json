@@ -1,3 +1,4 @@
 [
+{"investor":"daniel-goldman","owner":"Self","asset":"Taboola.com Ltd. - Ordinary Shares","ticker":"TBLA","assetType":"ST","txType":"S","action":"sell","instrument":"stock","txDate":"2026-11-16","notifDate":"2026-12-02","filed":"2026-12-07","lagDays":21,"amountLow":1001.0,"amountHigh":15000.0,"amountText":"$1,001 - $15,000","status":"New","docId":"20037942","docUrl":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037942.pdf","id":"20037942-1"},
 {"investor":"daniel-goldman","owner":"Self","asset":"S&P Global Inc. Common Stock","ticker":"SPGI","assetType":"ST","txType":"S","action":"sell","instrument":"stock","txDate":"2025-02-11","notifDate":"2025-03-06","filed":"2025-03-28","lagDays":45,"amountLow":15001.0,"amountHigh":50000.0,"amountText":"$15,001 - $50,000","status":"New","docId":"20027916","docUrl":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/20027916.pdf","id":"20027916-1"}
 ]
