@@ -236,6 +236,15 @@ code{overflow-wrap:anywhere}
 .pf-lab{font-size:13px;font-weight:600;fill:var(--ink)}.pf-lab.s{fill:var(--muted)}
 #perfSvg:focus-visible{outline-offset:6px}
 @media(max-width:600px){.drill{padding:8px 12px 6px}.drill .cols2{grid-template-columns:1fr}}
+/* timing: the stock against the S&P 500 before and after each trade */
+.tm-ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 2px}
+.tm-buy,.tm-sell{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.tm-buy{stroke:var(--buy)}.tm-sell{stroke:var(--sell)}
+.tm-rep{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 3}
+.tick.on{fill:var(--ink);font-weight:700}
+#tmSvg:focus-visible{outline-offset:6px}
+#tmList:empty{display:none}
+@media(max-width:600px){.tm-ctl .seg{flex:1 1 100%}}
+@media(forced-colors:active){.tm-buy,.tm-sell{stroke:CanvasText}.tm-sell{stroke-dasharray:5 3}}
 @media(forced-colors:active){.drill{border:1px solid CanvasText}.pf-copy,.pf-spy{stroke:CanvasText}}
 /* light/dark switch: follows the device until chosen; choosing the device's own mode follows it again */
 .theme-b{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--sh)}
@@ -251,7 +260,7 @@ code{overflow-wrap:anywhere}
  <div class="top-r">
   <span class="live" id="live" role="status"><i aria-hidden="true"></i><span id="liveText">Loading the latest filings…</span></span>
   <label for="who" class="who-l"><span class="lbl">Member</span><select id="who"></select></label>
-  <label class="per sortp" title="Order of the member menu"><span class="sort-k">Sort:</span><span id="sortFace">Beat the market</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><select id="whoSort" aria-label="Order of the member menu"><option value="beat">Beat the market: by how far a copy of their stock trades beat the S&amp;P 500</option><option value="active">Most active: by trades reported in the last 12 months</option></select></label>
+  <label class="per sortp" title="Order of the member menu"><span class="sort-k">Sort:</span><span id="sortFace">Beat the market</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><select id="whoSort" aria-label="Order of the member menu"><option value="beat">Beat the market: by how far a copy of their stock trades beat the S&amp;P 500</option><option value="active">Most active: by trades reported in the last 12 months</option><option value="timing">Best timing: by how far their trades beat the S&amp;P 500 over the next 3 months</option></select></label>
   <button type="button" class="theme-b" id="themeBtn" aria-label="Switch to dark mode" title="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="i-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/><g class="i-sun" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
  </div>
 </header>
@@ -285,6 +294,7 @@ code{overflow-wrap:anywhere}
  <div class="tabrow" id="tabrow">
   <a href="#latest" data-go="latest" aria-current="true">Latest</a>
   <a href="#perf" data-go="perf" hidden>Performance</a>
+  <a href="#timing" data-go="timing" hidden>Timing</a>
   <a href="#activity" data-go="activity">Activity</a>
   <a href="#options" data-go="options">Options</a>
   <a href="#ledger" data-go="ledger">Ledger</a>
@@ -324,6 +334,43 @@ code{overflow-wrap:anywhere}
    <p class="lbl" id="pfLive" aria-live="polite"></p>
    <p class="note" style="margin:8px 0 0">Both lines start at $100 on the first day of the period. Slide a finger or the pointer across the chart to read any day; with the keyboard, focus the chart and use the arrow keys.</p>
    <details class="tbl-d" style="margin-top:6px"><summary>How this is estimated</summary><div class="note" id="perfHow"></div></details>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="timing" hidden>
+ <div class="wrap">
+  <div class="sec-h"><h2>Timing</h2><span class="per-tag"></span></div>
+  <div class="card">
+   <p class="latest" id="tmLatest"></p>
+   <div class="tm-ctl">
+    <div class="seg" id="tmWin" role="group" aria-label="How long after the trade"><button type="button" data-w="5">1W</button><button type="button" data-w="21">1M</button><button type="button" data-w="63">3M</button><button type="button" data-w="126">6M</button><button type="button" data-w="252">1Y</button></div>
+    <div class="seg" id="tmBasis" role="group" aria-label="Measured from"><button type="button" data-b="trade">From the trade</button><button type="button" data-b="report">From the report</button></div>
+   </div>
+   <div class="stats" id="tmStats"></div>
+  </div>
+  <div class="card">
+   <div class="card-h"><h3 id="tmTitle">The stocks against the S&amp;P 500, before and after each trade</h3></div>
+   <div class="legend" aria-label="Legend">
+    <span><svg width="28" height="12" aria-hidden="true"><path d="M2 6H26" class="tm-buy"/></svg>Stocks bought</span>
+    <span><svg width="28" height="12" aria-hidden="true"><path d="M2 6H26" class="tm-sell"/></svg>Stocks sold</span>
+    <span><svg width="28" height="12" aria-hidden="true"><path d="M1 6H27" class="pf-spy"/></svg>S&amp;P 500 (the zero line)</span>
+   </div>
+   <div class="fig" id="tmFig" style="height:300px"><svg id="tmSvg" role="img" tabindex="0" aria-label="The traded stocks against the S&amp;P 500"></svg><div class="tip" id="tipT"></div></div>
+   <p class="lbl" id="tmLive" aria-live="polite"></p>
+   <p class="note" id="tmNote" style="margin:8px 0 0"></p>
+   <details class="tbl-d" style="margin-top:6px"><summary>Table of the chart</summary><div class="scroll"><table id="tmTable"></table></div></details>
+  </div>
+  <div class="card">
+   <div class="card-h"><h3>Each trade, judged</h3></div>
+   <div class="filters">
+    <div class="chips" id="tmSort" role="group" aria-label="Order"><button type="button" data-o="best">Best calls</button><button type="button" data-o="worst">Worst calls</button><button type="button" data-o="new">Newest</button></div>
+    <div class="chips" id="tmSide" role="group" aria-label="Show"><button type="button" data-s="0">All</button><button type="button" data-s="1">Bought</button><button type="button" data-s="-1">Sold</button></div>
+   </div>
+   <p class="note" id="tmCount" style="margin:0 0 4px"></p>
+   <ul class="mini" id="tmList"></ul>
+   <button class="more" id="tmMore" type="button" hidden>Show more</button>
+   <details class="tbl-d" style="margin-top:6px"><summary>How this is worked out</summary><div class="note" id="tmHow"></div></details>
   </div>
  </div>
 </section>
@@ -425,7 +472,7 @@ code{overflow-wrap:anywhere}
    <p class="latest" id="memLatest"></p>
    <div class="mfilters">
     <label for="mq" class="lbl">Search members</label><input id="mq" type="search" placeholder="Name, state or district (TX-10)" autocomplete="off">
-    <label for="msort" class="lbl">Order</label><select id="msort"><option value="active">Most trades, last 12 months</option><option value="beat">Beat the S&amp;P 500 by most</option><option value="latest">Newest report first</option><option value="name">Name, A to Z</option></select>
+    <label for="msort" class="lbl">Order</label><select id="msort"><option value="active">Most trades, last 12 months</option><option value="beat">Beat the S&amp;P 500 by most</option><option value="timing">Best-timed trades</option><option value="latest">Newest report first</option><option value="name">Name, A to Z</option></select>
    </div>
    <div class="mfilters">
     <div class="chips" id="mparty" role="group" aria-label="Party"></div>
@@ -449,6 +496,7 @@ code{overflow-wrap:anywhere}
    <p><b>Form 4 trades.</b> These are exact: the day, the number of shares and the average price paid or received. They also appear in the next quarter's change, so the two overlap.</p>
    <p><b>Kept confidential.</b> The SEC lets a manager delay disclosing a holding it is still building. When it is revealed later in an amended report, it is added to its quarter here, marked with the later date it was made public.</p>
    <p><b>Performance is an estimate.</b> The Performance section holds what each report lists, priced with daily closes from Yahoo Finance, against the S&amp;P 500 (SPY). It shows how following the reports would have gone, not the fund's own returns, which also include cash, bonds and whole companies.</p>
+   <p><b>Timing.</b> Form 4 purchases and sales are judged by what the stock did next against the S&amp;P 500: a purchase was well timed if the stock then beat it, a sale if it then fell behind. Quarterly 13F changes are left out, since their days aren't known.</p>
    <p><b>Sources.</b> Every row links to the original filing on <a href="https://www.sec.gov/edgar/search/">SEC EDGAR</a>. This page is for information only and is not investment advice.</p>
   </div>
   <div class="cols" id="howCongress">
@@ -458,7 +506,8 @@ code{overflow-wrap:anywhere}
    <p><b>How fresh it can be.</b> A trade must be reported within 30 days of the member learning of it, and no later than 45 days after it happened. This page checks the House and Senate disclosure sites automatically, so a trade appears here soon after its report is published, not when it was made. That is why the charts hatch the last 45 days.</p>
    <p><b>Amounts are ranges.</b> Filers pick a band such as $250,001–$500,000, so totals here are shown as a low-to-high span. Exact share counts, prices and gains appear only when the filer wrote them in.</p>
    <p><b>Options.</b> Each purchase of call options is one row. When those calls are exercised the filer reports a separate stock purchase, shown as Exercised and matched to the purchase by ticker and expiry. A position counts as open until its expiry unless a sale or exercise has been reported.</p>
-   <p><b>Performance is an estimate.</b> The Performance section copies the disclosed stock trades at the middle of each reported range and prices them with daily closes from Yahoo Finance, against the S&amp;P 500 (SPY). Option contracts aren't priced, and shares bought before these reports begin aren't known, so this shows how following the reports would have gone, not the investor's own returns. The member menu and the All members list can be sorted two ways: by the number of trades in reports filed in the last 12 months, counting trades restated in an amended report once, or by how far this copy beat the S&amp;P 500 over the last 12 months, in percentage points. Copies that held fewer than 5 different stocks in that time are listed apart, since one stock can then decide the result.</p>
+   <p><b>Performance is an estimate.</b> The Performance section copies the disclosed stock trades at the middle of each reported range and prices them with daily closes from Yahoo Finance, against the S&amp;P 500 (SPY). Option contracts aren't priced, and shares bought before these reports begin aren't known, so this shows how following the reports would have gone, not the investor's own returns. The member menu and the All members list can be sorted by the number of trades in reports filed in the last 12 months, counting trades restated in an amended report once; by how far this copy beat the S&amp;P 500 over the last 12 months, in percentage points (copies that held fewer than 5 different stocks in that time are listed apart, since one stock can then decide the result); or by trade timing, below.</p>
+   <p><b>Timing: who calls the market best.</b> The Timing section judges each purchase and sale by what the stock did next against the S&amp;P 500: a purchase was well timed if the stock then beat it, a sale if the stock then fell behind it. Options count by their bet (buying calls as buying, buying puts as selling). It shows the price on the trade date, the moves since, and the average path from 3 months before each trade to a year after, measured from the trade (foresight) or from the report (what a reader of the reports could have got). Members are ranked by their trades since 2025, 3 months after each trade, by the edge they show with 95% confidence, which keeps a few lucky trades from topping the list; members with fewer than 10 trades judged aren't ranked. Each trade counts the same whatever its size, and risk isn't allowed for. Good timing can come from skill, luck or knowledge the public lacks; this page can't tell which.</p>
    <p><b>Amendments and gifts.</b> When a later report restates a trade, only the newest version is counted (<span id="supN">0</span> restated so far). Shares given to a donor-advised fund are filed as sales; they are shown here as Donated.</p>
    <p><b>Sources.</b> Every row links to the original report: on the <a href="https://disclosures-clerk.house.gov/FinancialDisclosure">Clerk of the U.S. House</a> website (disclosures-clerk.house.gov) for representatives, the <a href="https://efdsearch.senate.gov/search/">Senate's Electronic Financial Disclosure</a> site (efdsearch.senate.gov) for senators, and <a href="https://www.sec.gov/edgar/search/">SEC EDGAR</a> for fund managers. This page is for information only and is not investment advice.</p>
   </div>
@@ -581,8 +630,9 @@ function renderHero() {
   $('#whoLine').textContent = `${inv.name} · ${inv.role}`;
   $('#whoNote').textContent = inv.note || ''; $('#whoNote').hidden = !inv.note;
   const rk = inv.rank, tied = rk && meta.investors.some(i => i !== inv && i.rank && i.rank.active === rk.active);
-  $('#rankLine').hidden = !rk;
-  if (rk) $('#rankLine').innerHTML = `No. ${rk.active}${tied ? ' (tied)' : ''} of the ${rk.of} members of Congress who reported trades in the last 12 months, by number of trades (${esc(plural(inv.active.trades, 'trade'))}). <a href="#members" data-go="members">See all members</a>`;
+  const TR = tmRanked(), tp = TR.indexOf(inv);
+  $('#rankLine').hidden = !rk && tp < 0;
+  $('#rankLine').innerHTML = `${rk ? `No. ${rk.active}${tied ? ' (tied)' : ''} of the ${rk.of} members of Congress who reported trades in the last 12 months, by number of trades (${esc(plural(inv.active.trades, 'trade'))}). ` : ''}${tp >= 0 ? `No. ${tp + 1} of ${TR.length} by how well their trades were timed (<a href="#timing" data-go="timing">Timing</a>). ` : ''}<a href="#members" data-go="members">See all members</a>`;
   const lastFiled = T.reduce((m, t) => t.filed > m ? t.filed : m, '');
   const L = T.filter(t => t.filed === lastFiled);
   if (!L.length) { $('#headline').textContent = `No trades disclosed yet for ${inv.name}`; $('#subline').textContent = ''; }
@@ -870,6 +920,202 @@ function pfAt(e) {
   pfShow(Math.abs(X(pf.T[a]) - x) <= Math.abs(X(pf.T[b]) - x) ? a : b);
 }
 function pfHide() { const g = $('#pfHover'); if (g) g.style.display = 'none'; $('#tipP').style.display = 'none'; pfI = null; }
+
+// ---- timing: what each traded stock did before and after the trade, against the S&P 500
+// A purchase was well timed if the stock then beat the S&P 500; a sale, if it then fell behind.
+const WL = {5: '1 week', 21: '1 month', 42: '2 months', 63: '3 months', 126: '6 months', 189: '9 months', 252: '1 year'};
+const TM_MIN = 10, TM_W = '63';   // the ranking: 3 months after the trade, with at least 10 trades judged
+let tms = {}, tm = null, tmW = 63, tmB = 'trade', tmO = 'best', tmS = 0, tmN = 12, tmM = null, tmI = null;
+const tmSum = i => i.timing && i.timing.trade && i.timing.trade[TM_W];            // [n, edge, low bound, hit %, days]
+const tmRank = i => { const s = tmSum(i); return s && s[0] >= TM_MIN && s[2] != null ? s : null; };
+const tmTier = i => !tmSum(i) ? 2 : tmRank(i) ? 0 : 1;                           // ranked, too few trades, none judged
+const tmCmp = (a, b) => tmTier(a) - tmTier(b) || (tmTier(a) === 0 ? tmRank(b)[2] - tmRank(a)[2] : 0) || (tmSum(b) ? tmSum(b)[1] : 0) - (tmSum(a) ? tmSum(a)[1] : 0);
+const tmRanked = () => meta.investors.filter(tmRank).sort(tmCmp);
+const tmSince = () => { const i = meta.investors.find(i => i.timing && i.timing.since); return i ? i.timing.since.slice(0, 4) : null; };
+async function loadTiming(id) {
+  if (!(id in tms)) {
+    const m = meta.investors.find(i => i.id === id);
+    if (!m || !m.timing) tms[id] = null;   // nothing to judge: there is no file to fetch
+    else try { tms[id] = await getJSON(`data/timing-${id}.json`); } catch (e) { tms[id] = null; }
+  }
+  if (!inv || inv.id !== id) return;
+  tm = tms[id]; renderTiming();
+}
+const tmIn = () => tm ? tm.decisions.filter(x => inR({txDate: x.d}, range)) : [];
+const tmVal = (x, w = tmW, b = tmB) => { const a = b === 'trade' ? x.p : x.q, k = (b === 'trade' ? tm.path : tm.win).indexOf(w); return a && k >= 0 ? a[k] : null; };
+const tmScore = x => x.s * tmVal(x);   // points the stock moved the way the trade bet, against the S&P 500
+const tmFrom = () => tmB === 'trade' ? 'the trade' : 'the report';
+const tmWhen = () => `${WL[tmW]} after ${tmFrom()}`;
+const T95 = [[1, 6.314], [2, 2.920], [3, 2.353], [4, 2.132], [5, 2.015], [6, 1.943], [7, 1.895], [8, 1.860], [9, 1.833], [10, 1.812], [12, 1.782], [15, 1.753], [20, 1.725], [25, 1.708], [30, 1.697], [40, 1.684], [60, 1.671], [120, 1.658], [1000, 1.645]];
+const t95 = df => T95.filter(([d]) => d <= df).pop()[1];   // one-sided 95% Student's t, as in the pipeline
+function tmStat(D, side) {   // as timing.stats in the pipeline: trades started on the same day count as one for the confidence bound
+  const v = [];
+  for (const x of D) { if (side && x.s !== side) continue; const e = tmVal(x); if (e != null) v.push([x.s * e, tmB === 'trade' ? x.d : x.f]); }
+  if (!v.length) return null;
+  const m = v.reduce((s, a) => s + a[0], 0) / v.length, by = new Map();
+  for (const [e, c] of v) by.set(c, (by.get(c) || 0) + e - m);
+  const g = by.size, out = {n: v.length, days: g, edge: m, hit: v.filter(a => a[0] > 0).length};
+  if (g >= 2) { let ss = 0; for (const s of by.values()) ss += s * s; out.lo = m - t95(g - 1) * Math.sqrt(ss * g / (g - 1)) / v.length; }
+  return out;
+}
+const tmJudged = side => tmIn().filter(x => (!side || x.s === side) && tmVal(x) != null).sort((a, b) => tmScore(b) - tmScore(a) || cmp(b.d, a.d));
+const tmVerb = x => x.k === 'stock' ? (x.s > 0 ? 'Bought' : 'Sold') : ((x.k === 'call') === (x.s > 0) ? 'Bought ' : 'Sold ') + x.k + 's';
+const ptsA = v => Math.abs(v).toFixed(Math.abs(v) < 10 ? 1 : 0) + ' points';
+const usd = v => '$' + v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+function tmRow(x) {
+  const e = tmVal(x), z = x.z;
+  const price = x.c != null ? (x.k === 'stock' ? ' at ' : ' · stock at ') + usd(x.c) : '';
+  const size = x.a[1] > x.a[0] ? `${$$(x.a[0])}–${$$(x.a[1])}` : x.a[0] ? $$(x.a[0]) : '';
+  const since = z ? `since: stock ${sgn(z[0] / 100)}, S&P 500 ${sgn(z[1] / 100)}` : x.p == null ? 'exact trade date not reported' : '';
+  const r = e == null ? `<span class="nm">${tmB === 'trade' && x.p == null ? 'date unclear' : 'too recent'}</span>` : `<span class="dir ${x.s * e >= 0 ? 'up' : 'dn'}">${esc(ptsS(x.s * e))}</span>`;
+  return `<li><span class="tk">${esc(x.t)}</span><span class="who2"><span>${esc(tmVerb(x))} ${esc(fmtS(x.d))}${esc(price)}${x.n > 1 ? ' · ' + esc(plural(x.n, 'trade')) : ''}</span><span class="nm">${esc([size, since].filter(Boolean).join(' · '))}</span></span><span class="r">${r}</span></li>`;
+}
+const tmBW = (L, k = 5) => L.length ? `<h4>Best</h4><ul class="mini">${L.slice(0, k).map(tmRow).join('')}</ul>${L.length > k ? `<h4>Worst</h4><ul class="mini">${L.slice(Math.max(k, L.length - k)).reverse().map(tmRow).join('')}</ul>` : ''}` : '<p class="note">None judged in this period.</p>';
+const tmKey = () => `<p class="note">▲ well timed, ▼ badly timed: points the stock moved the way the trade bet, against the S&amp;P 500, ${esc(tmWhen())}. Prices are the close on the trade date.</p>`;
+Object.assign(DRILL, {
+  't-best': () => ({title: `Best and worst calls, ${tmWhen()}`, html: tmBW(tmJudged()) + tmKey()}),
+  't-buy': () => ({title: `Stocks bought, ${tmWhen()}`, html: tmBW(tmJudged(1), 6) + tmKey()}),
+  't-sell': () => ({title: `Stocks sold, ${tmWhen()}`, html: tmBW(tmJudged(-1), 6) + tmKey()}),
+  't-hit': () => { const D = tmIn(), A = tmStat(D), B = tmStat(D, 1), S = tmStat(D, -1);
+    return {title: 'How often the trades went the way they bet', html: `<ul class="mini">${B ? `<li><span class="tk">Buys</span><span class="who2"><span>${esc(B.hit)} of ${esc(plural(B.n, 'purchase'))}: the stock then beat the S&amp;P 500</span></span><span class="r">${Math.round(100 * B.hit / B.n)}%</span></li>` : ''}${S ? `<li><span class="tk">Sales</span><span class="who2"><span>${esc(S.hit)} of ${esc(plural(S.n, 'sale'))}: the stock then fell behind it</span></span><span class="r">${Math.round(100 * S.hit / S.n)}%</span></li>` : ''}</ul><p class="note">Judged ${esc(tmWhen())}. Half would be expected by chance. Trades made on the same day tend to move together, so for the confidence figure they count as one: ${esc(plural(A.n, 'trade'))} on ${esc(plural(A.days, 'day'))}.${A.lo != null ? ` With 95% confidence the average edge is at least ${esc(ptsS(A.lo))}.` : ''}</p>`}; },
+});
+function renderTiming() {
+  const has = !!(tm && tm.decisions && tm.decisions.length);
+  $('#timing').hidden = !has; $('#tabrow a[data-go="timing"]').hidden = !has;
+  if (!has) return;
+  document.querySelectorAll('#tmWin button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.w === tmW)));
+  document.querySelectorAll('#tmBasis button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.b === tmB)));
+  const D = tmIn(), A = tmStat(D), B = tmStat(D, 1), S = tmStat(D, -1), when = tmWhen();
+  let line;
+  if (!D.length) line = 'No trades to judge in this period.';
+  else if (!A) line = `It is too soon to judge the ${esc(plural(D.length, 'trade'))} in this period ${esc(when)}. Pick a shorter time or a longer period.`;
+  else {
+    const W1 = esc(when[0].toUpperCase() + when.slice(1)), across = `on average across ${esc(plural(A.n, 'trade'))}`;
+    const how = A.edge >= 0 ? `${W1}, the stocks had moved the way each trade bet (up after a purchase, down after a sale) by ${esc(ptsA(A.edge))} more than the S&amp;P 500, ${across}.`
+      : `${W1}, the stocks had moved against the way each trade bet (up after a purchase, down after a sale) by ${esc(ptsA(A.edge))} compared with the S&amp;P 500, ${across}.`;
+    const low = A.lo == null ? '' : (A.lo < 0 ? '−' : '+') + ptsA(A.lo);
+    line = A.n < TM_MIN ? `<b>Too few trades to judge.</b> ${how} So few can easily be luck.`
+      : A.lo > 0 ? `<b>Better than the market.</b> ${how} Allowing for chance (95% confidence), the edge is at least ${esc(low)}.`
+      : A.edge > 0 ? `<b>Not clearly better than chance.</b> ${how} That could be luck: allowing for chance (95% confidence), the edge could be as low as ${esc(low)}.`
+      : `<b>No edge.</b> ${how}`;
+  }
+  const R = tmRanked(), p = R.indexOf(inv);
+  if (p >= 0) line += ` Over all trades since ${esc(tmSince())}, 3 months after each: <a href="#members" data-tmrank>No. ${p + 1} of ${R.length}</a> members of Congress with ${TM_MIN} or more trades judged.`;
+  $('#tmLatest').innerHTML = `<span class="lt">Latest</span><span>${line}</span>`;
+  $('#tmStats').innerHTML = (A ? [
+    [ptsS(A.edge), `average edge over the S&P 500, ${when}`, 't-best'],
+    [B ? ptsS(B.edge) : '—', B ? `stocks bought, against the S&P 500 (${plural(B.n, 'purchase')})` : 'no purchases judged', B ? 't-buy' : ''],
+    [S ? ptsS(-S.edge) : '—', S ? `stocks sold, against the S&P 500 (${plural(S.n, 'sale')}); below zero is well timed` : 'no sales judged', S ? 't-sell' : ''],
+    [`${Math.round(100 * A.hit / A.n)}%`, `of ${plural(A.n, 'trade')} went the way they bet`, 't-hit'],
+  ] : []).map(stTile).join('');
+  reopen($('#tmStats'));
+  const n = tm.notes || {};
+  $('#tmHow').innerHTML = `Each purchase or sale is compared with the S&amp;P 500 over the same days: the stock's return minus that of the S&amp;P 500 fund (SPY), both with dividends, from the close on the trade date (with “From the report”, from the close on the first trading day after the report was filed, which a reader of the reports could have acted on). A purchase is well timed if the stock then beat the S&amp;P 500; a sale, if the stock then fell behind it. Buying calls or selling puts counts as a bet that the stock rises, and buying puts or selling calls as a bet that it falls. Trades in the same stock, on the same day, in the same direction count once. Left out: exercised options, gifts and exchanges, and S&amp;P 500 index funds; trades reported with a range of dates count only from the report${n.undated ? ` (${esc(plural(n.undated, 'trade'))})` : ''}. Each trade counts the same, whatever its size, and the figures don't allow for how risky each stock is: a volatile stock can beat or trail the market by far more than a steady one. The 95% confidence figure counts trades made on the same day as one, since they tend to move together. Months are trading months: 1 month is 21 trading days, 3 months 63, 1 year 252. ${n.unpriced && n.unpriced.length ? 'No price history for ' + esc(n.unpriced.join(', ')) + ' (delisted or renamed); left out. ' : ''}Prices: daily closes from Yahoo Finance, through ${esc(fmt(tm.asOf))}. How well trades were timed in the past says nothing certain about the future, and this is not investment advice.`;
+  drawTiming(); tmList();
+}
+function tmList() {
+  const D = tmIn().filter(x => !tmS || x.s === tmS), J = D.filter(x => tmVal(x) != null);
+  const L = tmO === 'new' ? [...D].sort((a, b) => cmp(b.d, a.d)) : [...J].sort((a, b) => tmO === 'best' ? tmScore(b) - tmScore(a) : tmScore(a) - tmScore(b));
+  document.querySelectorAll('#tmSort button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.o === tmO)));
+  document.querySelectorAll('#tmSide button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.s === tmS)));
+  $('#tmList').innerHTML = L.slice(0, tmN).map(tmRow).join('');
+  const what = tmS > 0 ? 'purchase' : tmS < 0 ? 'sale' : 'trade';
+  $('#tmCount').innerHTML = L.length ? `${esc(plural(L.length, what))}${tmO === 'new' ? '' : ' judged'}, ${esc(tmO === 'best' ? 'best timed first' : tmO === 'worst' ? 'worst timed first' : 'newest first')}. ▲ well timed, ▼ badly timed: points the stock moved the way the trade bet, against the S&amp;P 500, ${esc(tmWhen())}. Prices are the close on the trade date.` : `No ${what}s ${tmO === 'new' ? '' : 'judged '}in this period.`;
+  $('#tmMore').hidden = L.length <= tmN;
+  $('#tmMore').textContent = `Show more (${L.length - Math.min(tmN, L.length)} left)`;
+}
+function tmSeries(side) {   // the average path of the stocks bought (side 1) or sold (side -1): stock minus S&P 500, in points
+  const tr = tmB === 'trade', A = tr ? tm.path : tm.win, offs = tr ? [...A.filter(o => o < 0), 0, ...A.filter(o => o > 0)] : [0, ...A];
+  const D = tmIn().filter(x => x.s === side && (tr ? x.p : x.q));
+  return offs.map(o => {
+    if (o === 0) return {o, v: D.length ? 0 : null, n: D.length};
+    const k = A.indexOf(o), V = D.map(x => (tr ? x.p : x.q)[k]).filter(v => v != null);
+    return {o, v: V.length ? V.reduce((s, v) => s + v, 0) / V.length : null, n: V.length};
+  });
+}
+const tmTick = o => o === 0 ? (tmB === 'trade' ? 'Trade' : 'Report') : (o < 0 ? '−' : '') + {5: '1W', 21: '1M', 42: '2M', 63: '3M', 126: '6M', 189: '9M', 252: '1Y'}[Math.abs(o)];
+const tmAt = o => o === 0 ? (tmB === 'trade' ? 'The trade day' : 'First trading day after the report') : `${WL[Math.abs(o)]} ${o < 0 ? 'before' : 'after'} ${tmFrom()}`;
+function drawTiming() {
+  const fig = $('#tmFig'), s = $('#tmSvg'), W = fig.clientWidth, narrow = W < 520;
+  $('#tipT').style.display = 'none'; tmM = null;
+  if (!tm || !W || $('#timing').hidden) { s.innerHTML = ''; return; }
+  const tr = tmB === 'trade';
+  $('#tmTitle').textContent = tr ? 'The stocks against the S&P 500, before and after each trade' : 'The stocks against the S&P 500, after each report';
+  const ser = [['buy', 'Bought', 'Stocks bought', tmSeries(1)], ['sell', 'Sold', 'Stocks sold', tmSeries(-1)]].map(([k, name, long, L]) => ({k, name, long, L})).filter(z => z.L.some(p => p.o !== 0 && p.v != null));
+  const H = narrow ? 260 : 300; if (fig.style.height !== H + 'px') fig.style.height = H + 'px';
+  if (!ser.length) { s.innerHTML = `<text class="tick" x="${f1(W / 2)}" y="60" text-anchor="middle">No trades in this period are old enough to chart.</text>`; $('#tmTable').innerHTML = ''; $('#tmNote').textContent = ''; return; }
+  const left = narrow ? 40 : 48, right = narrow ? 60 : 118, top = 30, bottom = H - 30;
+  const offs = ser[0].L.map(p => p.o), x0 = offs[0], x1 = offs[offs.length - 1];
+  let lo = 0, hi = 0;
+  for (const z of ser) for (const p of z.L) if (p.v != null) { lo = Math.min(lo, p.v); hi = Math.max(hi, p.v); }
+  const raw = (hi - lo) / 4 || 1, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(v => v >= raw) || 10 * mag;
+  const y0 = Math.floor(lo / step) * step, y1 = Math.ceil(hi / step) * step || step;
+  const X = o => left + (o - x0) / (x1 - x0) * (W - left - right), Y = v => bottom - (v - y0) / (y1 - y0) * (bottom - top);
+  let h = '';
+  for (let v = y0; v <= y1 + step / 2; v += step) {
+    const y = f1(Y(v)), zero = Math.abs(v) < step / 100;
+    h += `<line class="${zero ? 'pf-spy' : 'grid'}" x1="${left}" x2="${W - right + 6}" y1="${y}" y2="${y}"/><text class="tick" x="${left - 6}" y="${f1(+y + 4)}" text-anchor="end">${zero ? '0' : (v > 0 ? '+' : '−') + +Math.abs(v).toFixed(1)}</text>`;
+  }
+  h += `<text class="tick" x="${left}" y="${top - 14}">Points ahead of the S&amp;P 500</text>`;
+  // the window the figures above use, and where the report typically came
+  const xs = f1(X(tmW));
+  h += `<rect class="selbg" x="${f1(xs - 7)}" y="${top - 4}" width="14" height="${bottom - top + 4}" rx="4"/>`;
+  h += `<line class="pf-x" x1="${f1(X(0))}" x2="${f1(X(0))}" y1="${top - 4}" y2="${bottom}"/>`;
+  // x labels by importance (the chosen window, the trade, then the rest), leaving out any that would overlap
+  const placed = [];
+  for (const o of [tmW, 0, 63, 252, 126, -63, 21, 189, -21, 5].filter((o, i, a) => offs.includes(o) && a.indexOf(o) === i)) {
+    const t = tmTick(o), x = X(o), w = t.length * 7.5 + 10;
+    if (placed.some(p => Math.abs(p.x - x) < (p.w + w) / 2)) continue;
+    placed.push({x, w});
+    h += `<text class="tick${o === tmW ? ' on' : ''}" x="${f1(x)}" y="${bottom + 18}" text-anchor="middle">${t}</text>`;
+  }
+  const lags = tr ? tmIn().filter(x => x.f && x.p).map(x => (pd(x.f) - pd(x.d)) / DAY) : [];
+  const lag = median(lags), lo2 = lag == null ? null : Math.round(lag * 252 / 365);
+  if (lo2 != null && lo2 > 2 && lo2 < x1) h += `<line class="tm-rep" x1="${f1(X(lo2))}" x2="${f1(X(lo2))}" y1="${top - 4}" y2="${bottom}"/><text class="tick" x="${f1(X(lo2) + 4)}" y="${top + 8}">${narrow ? 'Report' : 'Typical report'}</text>`;
+  // the lines, with a dot at each point measured
+  for (const z of ser) {
+    const P = z.L.filter(p => p.v != null);
+    h += `<path class="tm-${z.k}" d="M${P.map(p => f1(X(p.o)) + ' ' + f1(Y(p.v))).join('L')}"/>`;
+    h += P.map(p => `<circle class="m-${z.k} mk" cx="${f1(X(p.o))}" cy="${f1(Y(p.v))}" r="4"/>`).join('');
+  }
+  // end labels, held apart
+  const ends = ser.map(z => { const p = z.L.filter(p => p.v != null).pop(); return {z, p, y: Y(p.v)}; });
+  if (ends.length === 2) { const gap = narrow ? 30 : 17, [a, b] = ends; if (Math.abs(a.y - b.y) < gap) { const m = (a.y + b.y) / 2, up = a.y <= b.y ? -1 : 1; a.y = m + up * gap / 2; b.y = m - up * gap / 2; } }
+  for (const {z, p, y} of ends) {
+    const x = f1(X(p.o) + 8);
+    h += narrow ? `<text class="pf-lab" x="${x}" y="${f1(y - 2)}">${z.name}<tspan x="${x}" dy="14">${esc(ptsS(p.v).replace(' pts', ''))}</tspan></text>`
+      : `<text class="pf-lab" x="${x}" y="${f1(y + 4)}">${z.name} ${esc(ptsS(p.v))}</text>`;
+  }
+  h += `<g id="tmHover" style="display:none"><line class="pf-x" y1="${top - 4}" y2="${bottom}"/>${ser.map(z => `<circle r="5.5" class="m-${z.k} pf-dot"/>`).join('')}</g>`;
+  h += `<rect x="${left - 6}" y="${top - 6}" width="${W - left - right + 12}" height="${bottom - top + 6}" fill="transparent"/>`;
+  s.innerHTML = h;
+  const at = p => p.v == null ? 'none this old' : `${ptsS(p.v)} (${plural(p.n, 'trade')})`;
+  const j = offs.indexOf(tmW);
+  s.setAttribute('aria-label', `The traded stocks against the S&P 500, in points, ${tr ? 'from 3 months before to 1 year after each trade' : 'up to 1 year after each report'}. ${tmWhen()}: ${ser.map(z => `${z.long.toLowerCase()} ${at(z.L[j])}`).join(', ')}.`);
+  $('#tmNote').textContent = `Averages: each line starts at 0 on the ${tr ? 'trade date' : 'first trading day after the report'} and shows how far the stocks then were ahead of (above 0) or behind (below 0) the S&P 500. A well-timed purchase rises above the line; a well-timed sale falls below it.${tr ? ' The part before the trade shows what the stocks had done leading up to it.' : ''}${lo2 != null && tr ? ` Reports came a median ${plural(Math.round(lag), 'day')} after the trade.` : ''} Slide across the chart to read each point; with the keyboard, focus it and use the arrow keys.`;
+  $('#tmTable').innerHTML = `<thead><tr><th>When</th>${ser.map(z => `<th class="num">${esc(z.long)}</th>`).join('')}</tr></thead><tbody>${offs.map((o, i) => `<tr><td>${esc(tmAt(o))}</td>${ser.map(z => `<td class="num">${esc(at(z.L[i]))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  tmM = {offs, X, Y, ser};
+  if (tmI != null && tmI < offs.length) tmShow(tmI); else tmI = null;
+}
+function tmShow(j) {
+  if (!tmM) return;
+  const {offs, X, Y, ser} = tmM; j = Math.max(0, Math.min(offs.length - 1, j)); tmI = j;
+  const g = $('#tmHover'); if (!g) return;
+  const o = offs[j], x = f1(X(o)), [ln, ...dots] = g.children;
+  g.style.display = ''; ln.setAttribute('x1', x); ln.setAttribute('x2', x);
+  ser.forEach((z, k) => { const p = z.L[j]; dots[k].style.display = p.v == null ? 'none' : ''; if (p.v != null) { dots[k].setAttribute('cx', x); dots[k].setAttribute('cy', f1(Y(p.v))); } });
+  const rows = ser.map(z => { const p = z.L[j]; return `${z.long}: ${p.v == null ? 'none this old' : `${esc(ptsS(p.v))} (${esc(plural(p.n, 'trade'))})`}`; });
+  const ys = ser.map(z => z.L[j].v).filter(v => v != null);
+  showTip($('#tipT'), $('#tmFig'), +x, ys.length ? Math.min(...ys.map(Y)) : Y(0), `<b>${esc(tmAt(o))}</b><br>${rows.join('<br>')}<div class="d">Against the S&amp;P 500, in points</div>`);
+  $('#tmLive').textContent = `${tmAt(o)}: ${ser.map(z => { const p = z.L[j]; return `${z.long.toLowerCase()} ${p.v == null ? 'none this old' : ptsS(p.v)}`; }).join(', ')}.`;
+}
+function tmPoint(e) {
+  if (!tmM) return;
+  const r = $('#tmSvg').getBoundingClientRect(), {offs, X} = tmM, x = e.clientX - r.left;
+  let b = 0; offs.forEach((o, i) => { if (Math.abs(X(o) - x) < Math.abs(X(offs[b]) - x)) b = i; });
+  tmShow(b);
+}
+function tmHide() { const g = $('#tmHover'); if (g) g.style.display = 'none'; $('#tipT').style.display = 'none'; tmI = null; }
 
 // ---- activity: period stats and the buy/sell bar chart
 function renderStats() {
@@ -1160,7 +1406,7 @@ function fresh() {
   $('#foot').innerHTML = `${esc(meta && meta.schedule || '')}${c ? ' Last checked ' + esc(c.toLocaleString('en-US', {month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit'})) + '.' : ''}${errs.length ? ' The last check reported a problem: ' + esc(errs.join('; ')) + '.' : ''}${inv && inv.ocrFilings ? ` ${esc(plural(inv.ocrFilings, 'report'))} filed on paper ${inv.ocrFilings === 1 ? 'was' : 'were'} read by OCR; ${esc(plural(inv.ocrTrades || 0, 'trade'))} from them ${inv.ocrTrades === 1 ? 'is' : 'are'} marked.` : ''}${inv && inv.transcribedFilings ? ` ${esc(plural(inv.transcribedFilings, 'report'))} that OCR could not read ${inv.transcribedFilings === 1 ? 'was' : 'were'} transcribed from the scan by Claude; ${inv.transcribedFilings === 1 ? 'its' : 'their'} trades are marked.` : ''}${unread.length ? ` ${unread.length} report(s) could not be read automatically: ` + unread.map(d => `<a href="${/^https:\/\//.test(d.url) ? esc(d.url) : `https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/${esc(d.year)}/${esc(d.docId)}.pdf`}" rel="noopener">${esc(d.chamber === 'senate' ? 'Senate report filed ' + fmt(d.filed) : d.docId)}</a>`).join(', ') + '.' : ''}`;
 }
 
-function renderPeriod() { renderStats(); renderPerf(); drawBars(); drawLanes(); renderOptions(); table(); }
+function renderPeriod() { renderStats(); renderPerf(); renderTiming(); drawBars(); drawLanes(); renderOptions(); table(); }
 function setRange(r) { range = r; sel = null; binF = null; shown = 40; renderPeriod(); }
 async function render() {
   inv = meta.investors.find(i => i.id === location.hash.slice(1)) || meta.investors[0];
@@ -1181,10 +1427,12 @@ async function render() {
   $('#range').innerHTML = [['1y', 'Last 12 months'], ['2y', 'Last 2 years'], ['5y', 'Last 5 years'], ['all', 'All years'], ...ys.map(y => [y, y])].map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('');
   sel = null; binF = null; shown = 40; allRows = false; ganttAll = false; optAll = false;
   pf = perfs[inv.id] || null; pfI = null;
-  for (const g of ['kpis', 'stats', 'optStats', 'perfStats']) delete drillOpen[g];
+  tm = tms[inv.id] || null; tmI = null; tmN = 12;
+  for (const g of ['kpis', 'stats', 'optStats', 'perfStats', 'tmStats']) delete drillOpen[g];
   fresh(); renderHero(); renderPeriod();
   if (meta.investors.some(i => i.chamber)) renderMembers();
   loadPerf(inv.id);
+  loadTiming(inv.id);
   if (isFund()) loadHoldings(inv.id);
 }
 
@@ -1195,12 +1443,18 @@ const ptsS = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(Math.
 function buildMenu() {
   const opt = (i, extra = '') => `<option value="${esc(i.id)}">${esc(i.name)}${tagOf(i) ? ` (${esc(tagOf(i))})` : ''}${i.former ? ' · former' : ''}${extra ? ' · ' + esc(extra) : ''}</option>`, G = meta.groups || [];
   const I = meta.investors, cur = $('#who').value || (inv && inv.id);
-  if (!I.some(i => i.beat) && whoSort === 'beat') whoSort = 'active';
+  if ((!I.some(i => i.beat) && whoSort === 'beat') || (!I.some(tmSum) && whoSort === 'timing')) whoSort = 'active';
   if (!I.some(i => i.active)) {   // data from before these counts: the configured groups
     $('#who').innerHTML = G.length ? G.map(g => { const L = I.filter(i => i.group === g.id); return L.length ? `<optgroup label="${esc(g.name)}">${L.map(i => opt(i)).join('')}</optgroup>` : ''; }).join('') : I.map(i => opt(i)).join('');
   } else if (whoSort === 'active') {
     const L = [...I].sort((a, b) => (b.active?.trades || 0) - (a.active?.trades || 0));
     $('#who').innerHTML = `<optgroup label="Most trades reported, last 12 months">${L.map(i => opt(i, plural(i.active?.trades || 0, 'trade'))).join('')}</optgroup>`;
+  } else if (whoSort === 'timing') {
+    // a few lucky trades can top a list, so members are ranked by the edge they show with 95% confidence
+    const R = I.filter(i => tmTier(i) === 0).sort(tmCmp), F = I.filter(i => tmTier(i) === 1).sort(tmCmp), N = I.filter(i => tmTier(i) === 2);
+    $('#who').innerHTML = `<optgroup label="By trade timing, 3 months after each trade, since ${esc(tmSince())}">${R.map(i => opt(i, `${ptsS(tmRank(i)[1])} (at least ${ptsS(tmRank(i)[2])})`)).join('')}</optgroup>`
+      + (F.length ? `<optgroup label="Fewer than ${TM_MIN} trades judged: too few to rank">${F.map(i => opt(i, `${ptsS(tmSum(i)[1])} · ${plural(tmSum(i)[0], 'trade')}`)).join('')}</optgroup>` : '')
+      + (N.length ? `<optgroup label="No trades to judge">${N.map(i => opt(i)).join('')}</optgroup>` : '');
   } else {
     // one or two stocks can decide a copy's result, so copies of fewer than 5 different stocks are listed apart
     const R = I.filter(i => i.beat).sort((a, b) => b.beat.beat - a.beat.beat), N = I.filter(i => !i.beat);
@@ -1211,7 +1465,7 @@ function buildMenu() {
   }
   if (cur) $('#who').value = cur;
   $('#whoSort').value = whoSort;
-  $('#sortFace').textContent = whoSort === 'active' ? 'Most active' : 'Beat the market';
+  $('#sortFace').textContent = whoSort === 'active' ? 'Most active' : whoSort === 'timing' ? 'Best timing' : 'Beat the market';
   $('#whoSort').closest('label').hidden = !I.some(i => i.active);
 }
 $('#whoSort').addEventListener('change', e => { whoSort = e.target.value; try { localStorage.setItem('whoSort', whoSort); } catch (err) { /* not kept */ } buildMenu(); });
@@ -1243,21 +1497,24 @@ function renderMembers() {
   const by = {
     active: (a, b) => act(b) - act(a) || cmp(b.lastFiled || '', a.lastFiled || '') || cmp(a.name, b.name),
     beat: (a, b) => beatTier(a) - beatTier(b) || (b.beat ? b.beat.beat : 0) - (a.beat ? a.beat.beat : 0) || act(b) - act(a),
+    timing: (a, b) => tmCmp(a, b) || act(b) - act(a) || cmp(a.name, b.name),
     latest: (a, b) => cmp(b.lastFiled || '', a.lastFiled || '') || act(b) - act(a),
     name: (a, b) => cmp(fold(a.short || a.name), fold(b.short || b.name)) || cmp(a.name, b.name)}[mSort];
   const L = I.filter(mKeep).sort(by), N = mAll ? L.length : 50;
-  const numbered = mSort === 'active' || mSort === 'beat';
+  const numbered = mSort === 'active' || mSort === 'beat' || mSort === 'timing';
   let pos = 0, prevKey = null, place = 0;
-  const rows = L.map(i => { pos++; const k = mSort === 'active' ? act(i) : i.beat ? i.beat.beat : null; if (k !== prevKey) { place = pos; prevKey = k; } return {i, place: mSort === 'beat' && beatTier(i) ? null : place}; });
+  const rows = L.map(i => { pos++; const k = mSort === 'active' ? act(i) : mSort === 'timing' ? (tmRank(i) ? tmRank(i)[2] : null) : i.beat ? i.beat.beat : null; if (k !== prevKey) { place = pos; prevKey = k; } return {i, place: (mSort === 'beat' && beatTier(i)) || (mSort === 'timing' && tmTier(i)) ? null : place}; });
+  const tmTxt = i => { const s = tmSum(i); return s ? ptsS(s[1]) : '—'; };
+  const tmNote = i => { const s = tmSum(i); return !s ? '' : tmRank(i) ? ` · at least ${ptsS(s[2])}` : ` · ${plural(s[0], 'trade')}, too few`; };
   const pts = i => i.beat ? ptsS(i.beat.beat) : '—';
   const ptsNote = i => i.beat && i.beat.stocks < 5 ? ` · ${plural(i.beat.stocks, 'stock')}` : '';
   const fm = i => i.former ? '<span class="fmr">Former</span>' : '';
   const cur = i => inv && inv.id === i.id ? ' cur' : '';
-  $('#mcount').textContent = `${plural(L.length, 'member')}${mParty !== 'all' ? ' · ' + PARTY[mParty] : ''}${mCham !== 'all' ? ' · ' + (mCham === 'house' ? 'House' : 'Senate') : ''}${mq ? ` matching “${mq}”` : ''} · ${$('#msort').selectedOptions[0].textContent.toLowerCase()}`;
+  $('#mcount').textContent = `${plural(L.length, 'member')}${mParty !== 'all' ? ' · ' + PARTY[mParty] : ''}${mCham !== 'all' ? ' · ' + (mCham === 'house' ? 'House' : 'Senate') : ''}${mq ? ` matching “${mq}”` : ''} · ${$('#msort').selectedOptions[0].textContent.toLowerCase()}${mSort === 'timing' ? `: how far the stocks went the way each trade bet, against the S&P 500, 3 months after the trade, for trades since ${tmSince()}. Ranked by the edge shown with 95% confidence, among members with ${TM_MIN} or more trades judged.` : ''}`;
   $('#mcards').innerHTML = rows.slice(0, N).map(({i, place}) => `<div class="mc${cur(i)}" data-mem="${esc(i.id)}"><span class="rk">${numbered && place ? place : ''}</span>
     <span><a href="#${esc(i.id)}" data-mem="${esc(i.id)}">${esc(i.name)}</a>${fm(i)}</span><span class="r">${esc(plural(act(i), 'trade'))}</span>
-    <span class="pty">${esc(i.chamber === 'senate' ? 'Senate · ' : '')}${esc(tagOf(i))}</span><span class="r2">${esc(pts(i))}${i.beat ? ' vs S&P' : ''}${esc(ptsNote(i))}</span></div>`).join('') || '<p class="note">No members match. Clear the search or the filters.</p>';
-  $('#mtbl').innerHTML = `<thead><tr>${numbered ? '<th class="num">#</th>' : ''}<th>Member</th><th>Party and seat</th><th class="num">Trades, last 12 months</th><th class="num">Copy vs S&amp;P 500, last 12 months</th><th>Newest report</th></tr></thead><tbody>${rows.slice(0, N).map(({i, place}) => `<tr class="mrow${cur(i)}" data-mem="${esc(i.id)}">${numbered ? `<td class="num rk0">${place || ''}</td>` : ''}<td><a href="#${esc(i.id)}" data-mem="${esc(i.id)}">${esc(i.name)}</a>${fm(i)}</td><td class="nw">${esc(i.chamber === 'senate' ? 'Senate · ' : 'House · ')}${esc(tagOf(i))}</td><td class="num">${esc(act(i).toLocaleString())}</td><td class="num">${esc(pts(i))}<span class="nm">${esc(ptsNote(i))}</span></td><td class="nw">${esc(i.lastFiled ? fmt(i.lastFiled) : '—')}</td></tr>`).join('') || `<tr><td colspan="6" class="note">No members match. Clear the search or the filters.</td></tr>`}</tbody>`;
+    <span class="pty">${esc(i.chamber === 'senate' ? 'Senate · ' : '')}${esc(tagOf(i))}</span><span class="r2">${mSort === 'timing' ? `${esc(tmTxt(i))}${tmSum(i) ? ' timing' : ''}${esc(tmNote(i))}` : `${esc(pts(i))}${i.beat ? ' vs S&P' : ''}${esc(ptsNote(i))}`}</span></div>`).join('') || '<p class="note">No members match. Clear the search or the filters.</p>';
+  $('#mtbl').innerHTML = `<thead><tr>${numbered ? '<th class="num">#</th>' : ''}<th>Member</th><th>Party and seat</th><th class="num">Trades, last 12 months</th><th class="num">Copy vs S&amp;P 500, last 12 months</th><th class="num">Trade timing vs S&amp;P 500, 3 months after${tmSince() ? ', trades since ' + esc(tmSince()) : ''}</th><th>Newest report</th></tr></thead><tbody>${rows.slice(0, N).map(({i, place}) => `<tr class="mrow${cur(i)}" data-mem="${esc(i.id)}">${numbered ? `<td class="num rk0">${place || ''}</td>` : ''}<td><a href="#${esc(i.id)}" data-mem="${esc(i.id)}">${esc(i.name)}</a>${fm(i)}</td><td class="nw">${esc(i.chamber === 'senate' ? 'Senate · ' : 'House · ')}${esc(tagOf(i))}</td><td class="num">${esc(act(i).toLocaleString())}</td><td class="num">${esc(pts(i))}<span class="nm">${esc(ptsNote(i))}</span></td><td class="num">${esc(tmTxt(i))}<span class="nm">${esc(tmNote(i))}</span></td><td class="nw">${esc(i.lastFiled ? fmt(i.lastFiled) : '—')}</td></tr>`).join('') || `<tr><td colspan="7" class="note">No members match. Clear the search or the filters.</td></tr>`}</tbody>`;
   $('#mmore').hidden = L.length <= N;
   $('#mmore').textContent = `Show all ${L.length} members`;
   const stName = m => STN[(m.seat || '').slice(0, 2)] || m.seat || '';
@@ -1329,6 +1586,23 @@ psv.addEventListener('keydown', e => {
   if (to != null) { e.preventDefault(); pfShow(to); } else if (e.key === 'Escape') pfHide();
 });
 psv.addEventListener('blur', pfHide);
+const tsv = $('#tmSvg');
+tsv.addEventListener('pointermove', tmPoint); tsv.addEventListener('pointerdown', e => { e.preventDefault(); tmPoint(e); });
+tsv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') tmHide(); });
+tsv.addEventListener('keydown', e => {
+  if (!tmM) return;
+  const cur = tmI == null ? tmM.offs.indexOf(tmW) : tmI;
+  const to = {ArrowLeft: cur - 1, ArrowRight: cur + 1, Home: 0, End: tmM.offs.length - 1}[e.key];
+  if (to != null) { e.preventDefault(); tmShow(to); } else if (e.key === 'Escape') tmHide();
+});
+tsv.addEventListener('blur', tmHide);
+$('#tmWin').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tmW = +b.dataset.w; tmN = 12; renderTiming(); } });
+$('#tmBasis').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tmB = b.dataset.b; tmI = null; tmN = 12; renderTiming(); } });
+$('#tmSort').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tmO = b.dataset.o; tmN = 12; tmList(); } });
+$('#tmSide').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tmS = +b.dataset.s; tmN = 12; tmList(); } });
+$('#tmMore').addEventListener('click', () => { tmN += 24; tmList(); });
+// the rank in the Timing section opens the All members list in that order
+document.addEventListener('click', e => { if (!e.target.closest('[data-tmrank]')) return; e.preventDefault(); mSort = 'timing'; mAll = false; renderMembers(); go('members'); });
 // the sticky tabs follow the scroll
 const navEl = $('#tabs');
 new ResizeObserver(() => document.documentElement.style.setProperty('--navh', navEl.offsetHeight + 'px')).observe(navEl);
@@ -1339,7 +1613,7 @@ const spy = new IntersectionObserver(es => {
     if (a) row.scrollTo({left: a.offsetLeft - row.offsetLeft - row.clientWidth / 2 + a.offsetWidth / 2, behavior: reduced() ? 'auto' : 'smooth'});
   }
 }, {rootMargin: '-45% 0px -50% 0px'});
-['latest', 'perf', 'activity', 'options', 'ledger', 'members', 'how'].forEach(id => spy.observe(document.getElementById(id)));
+['latest', 'perf', 'timing', 'activity', 'options', 'ledger', 'members', 'how'].forEach(id => spy.observe(document.getElementById(id)));
 
 // ---- export: CSV, Excel and JSON through the viewer's save prompt; Copy CSV everywhere
 const OWNER = {SP: 'Spouse', JT: 'Joint', DC: 'Dependent child'};
@@ -1451,7 +1725,7 @@ const browserSave = { // used when the page is hosted on its own (your Mac, GitH
 })();
 if (matchMedia('(min-width: 761px)').matches) $('#export').open = true;
 let rz = 0;
-new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (meta) { drawBars(); drawLanes(); if (P.length) drawGantt(); if (pf) drawPerf(); } }); }).observe($('#lanesFig'));
+new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (meta) { drawBars(); drawLanes(); if (P.length) drawGantt(); if (pf) drawPerf(); if (tm) drawTiming(); } }); }).observe($('#lanesFig'));
 
 (async () => {
   try {
