@@ -2,7 +2,7 @@
 
 `update.py` keeps the dashboard's data current: `data/meta.json` (the members and their totals),
 `data/docs.json` (every report read, and how), `data/members.json` (the list of members of
-Congress), and per investor `data/trades-<id>.json`, `data/perf-<id>.json` and (fund managers)
+Congress), and per investor `data/trades-<id>.json`, `data/perf-<id>.json`, `data/timing-<id>.json` and (fund managers)
 `data/holdings-<id>.json`. An older single `data/trades.json` is read once and replaced by the
 per-investor files; reports listed in meta.json's old `docs` move to docs.json.
 
@@ -46,7 +46,7 @@ per-investor files; reports listed in meta.json's old `docs` move to docs.json.
    (`"source": "form4"`). Needs the SEC_CONTACT environment variable (a contact email the SEC
    requires in each request).
 6. Writes the data files (trades one per line), then prints one summary line:
-   `{"new_filings": 0, "new_trades": 0, "trades_changed": [], "files": [...], "errors": [], "performance": {...}}`
+   `{"new_filings": 0, "new_trades": 0, "trades_changed": [], "files": [...], "errors": [], "performance": {...}, "timing": {...}}`
    `files` lists the files in the data folder that were written.
 7. Runs `perf.py` for the members whose trades changed, and for everyone once a new trading day
    has closed (each estimate runs to the latest final close: a session's bar counts from 16:15
@@ -61,6 +61,14 @@ per-investor files; reports listed in meta.json's old `docs` move to docs.json.
    to the next, and follows the Form 4 trades in between.
    When there is no copy to chart (every stock sale was of shares held before the reports begin),
    the file instead lists each sale with how the stock did after it against the S&P 500 (`sells`).
+   From the same prices, `timing.py` writes `data/timing-<investor>.json` for the Timing section:
+   how well timed each purchase and sale was. Each decision (trades in one stock, on one day, in one
+   direction; options by their bet, so buying puts counts as selling) carries the close on the trade
+   date as quoted that day, the stock's and the S&P 500's moves since, and the stock's return minus
+   the S&P 500's (both with dividends) at trading-day offsets from 63 before to 252 after the trade,
+   and at 5, 21, 63, 126 and 252 days after the first trading day after the report. Exercises,
+   gifts, exchanges, S&P 500 index funds and 13F changes are left out. Raise `VERSION` in timing.py
+   when its output changes: every member's file is then written again at the next run.
    Skip this step with `--no-perf`.
 8. Adds each member's last-12-months result to `meta.json` (`beat`: copy and S&P 500 returns and
    the margin in percentage points, the same window as the page's 1Y view) and `active` (trades in
@@ -70,6 +78,12 @@ per-investor files; reports listed in meta.json's old `docs` move to docs.json.
    place), and meta.json lists the members serving now with no reports (`others`), so the page
    can show all of Congress. Each member also carries party, state, seat, chamber and `former`
    (no longer serving).
+   `timing` (from each timing file, trades since `houseAll`'s year) gives, per basis (`trade`,
+   `report`) and window in trading days, `[trades judged, mean edge in points, one-sided 95% lower
+   bound of the edge, % that went the way they bet, distinct start days]`. The bound treats trades
+   started on the same day as one cluster (a cluster-robust standard error, with Student's t for the
+   number of days). The page ranks members by the bound at 63 days from the trade, among those with
+   10 or more trades judged.
 
 A report is marked `check` in docs.json if the number of parsed rows differs from the number of
 transactions in the PDF, `ocr` if it was read by OCR, `empty` if it is a scanned form that says there is nothing to

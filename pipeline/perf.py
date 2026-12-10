@@ -330,10 +330,13 @@ def build(trades, log=print, fetcher=fetch, targets=None):
             "holdings": holdings, "buys": buys, "last": last, "notes": notes} | ({"sells": sells} if sells else {})
 
 
-def write_all(trades, data_dir, log=print, targets=None):
+def write_all(trades, data_dir, log=print, targets=None, timing_summary=None):
     """perf-<investor>.json for every investor with priced trades. A failure keeps the old file, and so
     does a fetch that failed for any symbol the investor needs (so a throttled run never writes a worse
-    estimate). targets: {investor: [(quarter end, {ticker: dollars})]} for 13F filers."""
+    estimate). targets: {investor: [(quarter end, {ticker: dollars})]} for 13F filers.
+    timing_summary: a dict to also write timing-<investor>.json (timing.py) from the same prices; it is
+    filled with {investor: number of decisions judged, or {"error": ...}}."""
+    import timing
     summary = {}
     targets = targets or {}
     by = {}
@@ -342,8 +345,9 @@ def write_all(trades, data_dir, log=print, targets=None):
             by.setdefault(t["investor"], []).append(t)
     who_all = sorted(set(by) | set(targets))
     need = {w: needs(by.get(w, []), targets.get(w)) for w in who_all}
+    need_t = {w: timing.needs(by.get(w, [])) for w in who_all} if timing_summary is not None else {}
     wants = {}
-    for n in need.values():
+    for n in list(need.values()) + list(need_t.values()):
         if n:
             for sym in n[1]:
                 wants[sym] = min(wants.get(sym, n[0]), n[0])
@@ -351,6 +355,26 @@ def write_all(trades, data_dir, log=print, targets=None):
     cache = PriceCache(log)
     cache.fill(wants)
     for who in who_all:
+        nt = need_t.get(who)
+        if nt:   # the timing of each trade, from the same prices; a failed fetch keeps the old file
+            missed = sorted(nt[1] & cache.failed)
+            if missed:
+                timing_summary[who] = {"error": f"prices could not be fetched for {len(missed)} tickers ({', '.join(missed[:5])}); kept the last timing"}
+            else:
+                try:
+                    out = timing.build(by.get(who, []), fetcher=cache)
+                except Exception as e:
+                    log(f"timing {who}: {e}")
+                    timing_summary[who] = {"error": str(e)}
+                else:
+                    path = os.path.join(data_dir, f"timing-{who}.json")
+                    if out:
+                        with open(path + ".tmp", "w") as f:
+                            json.dump(out, f, separators=(",", ":"))
+                        os.replace(path + ".tmp", path)
+                        timing_summary[who] = len(out["decisions"])
+                    elif os.path.exists(path):
+                        os.remove(path)
         if need[who] and BENCH in cache.failed:
             summary[who] = {"error": "S&P 500 prices could not be fetched"}
             continue

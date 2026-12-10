@@ -1089,24 +1089,34 @@ def main():
     write_json(mpath, meta)
     if os.path.exists(legacy) and all(os.path.exists(os.path.join(a.data_dir, f"trades-{i['id']}.json")) for i in every):
         os.remove(legacy)  # migrated
-    perf_summary = None
+    perf_summary, timing_summary = None, {}
     if not a.no_perf:
         import perf  # prices for the performance estimate; any failure here leaves the trade data alone
+        import timing
         log = lambda m: print(m, file=sys.stderr)
         try:
             # Worked out again only for members whose trades changed, or once a new trading day has closed
-            # (each estimate runs to the latest final daily close), or when there is no estimate yet.
+            # (each estimate runs to the latest final daily close), or when there is no estimate yet
+            # (or the timing file is missing or from an older timing.py).
             latest = perf.latest_bar(log)
             due = {i["id"] for i in chosen if i["id"] in changed_ids or i["id"] in targets
-                   or (latest and (perf.as_of(os.path.join(a.data_dir, f"perf-{i['id']}.json")) or "") < latest)}
+                   or (latest and (perf.as_of(os.path.join(a.data_dir, f"perf-{i['id']}.json")) or "") < latest)
+                   or not timing.current(os.path.join(a.data_dir, f"timing-{i['id']}.json"))}
             perf_summary = perf.write_all([t for i in due for t in by_inv.get(i, [])], a.data_dir, log=log,
-                                          targets={k: v for k, v in targets.items() if k in due})
+                                          targets={k: v for k, v in targets.items() if k in due},
+                                          timing_summary=timing_summary)
         except Exception as e:
             perf_summary = {"error": str(e)}
     # the menu is ordered by these, so they are refreshed for every member on every run
     year_ago = (local_today - dt.timedelta(days=365)).isoformat()
+    import timing
     for m in meta["investors"]:
         m.pop("beat", None)
+        # how well timed their trades were, since the whole House and Senate are tracked (the same span for all)
+        m.pop("timing", None)
+        tf = timing.load(os.path.join(a.data_dir, f"timing-{m['id']}.json"))
+        if tf:
+            m["timing"] = timing.summary(tf, since=f"{since_all}-01-01" if since_all else None)
         # perf false: no estimate file (no priced stock trades), so the page doesn't ask for one
         m["perf"] = os.path.exists(os.path.join(a.data_dir, f"perf-{m['id']}.json"))
         b = beat_summary(os.path.join(a.data_dir, f"perf-{m['id']}.json"), local_today)
@@ -1127,8 +1137,11 @@ def main():
                                   "date": t.get("quarter") or t.get("txDate"), "filed": t.get("filed")} for t in newest],
                       "files": ["meta.json"] + extra_files + [f"trades-{i}.json" for i in written]
                                + [f"holdings-{i}.json" for i in targets]
-                               + [f"perf-{i}.json" for i, v in (perf_summary or {}).items() if isinstance(v, dict) and "error" not in v],
-                      "errors": errors, "performance": perf_summary}))
+                               + [f"perf-{i}.json" for i, v in (perf_summary or {}).items() if isinstance(v, dict) and "error" not in v]
+                               + [f"timing-{i}.json" for i, v in timing_summary.items() if isinstance(v, int)],
+                      "errors": errors, "performance": perf_summary,
+                      "timing": {"members": sum(1 for v in timing_summary.values() if isinstance(v, int)),
+                                 "errors": {i: v["error"] for i, v in timing_summary.items() if isinstance(v, dict)}}}))
     return 1 if errors and not docs else 0
 
 
