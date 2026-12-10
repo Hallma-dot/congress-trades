@@ -15,24 +15,27 @@ Fund managers (Warren Buffett's Berkshire Hathaway, from 13F and Form 4 filings 
 set aside for a later upgrade: the code is kept, and their entry waits in the `later` section of
 `pipeline/investors.json`. See "Bring back fund managers" below.
 
-You can run the same dashboard in three places. They work independently:
+**Live at https://hallma-dot.github.io/congress-trades/**, published from this repository
+(github.com/Hallma-dot/congress-trades) by GitHub Actions, which checks for new filings at
+12:23 pm and 6:23 pm Eastern each weekday, saves new trades here and republishes the site.
+A Claude scheduled task looks on the 1st and 15th of each month for handwritten reports GitHub
+could not read, transcribes them and sends `pipeline/transcriptions.json` to upload (see
+"Making changes"). An earlier copy on claude.ai is a snapshot from December 6, 2026 and no
+longer updates.
 
-| Where | Updates | Cost |
-|---|---|---|
-| claude.ai (already live) | A Claude scheduled task, weekdays at 12:23 pm and 6:23 pm Eastern | Uses your Claude usage on each check |
-| Your Mac | A background job on the Mac, at the same times, while the Mac is awake | Free |
-| GitHub Pages | GitHub Actions, at the same times | Free for a public repository |
+The same dashboard can also run on a Mac (free, while the Mac is awake): see below.
 
 ## What is in this folder
 
 - `site/` holds the dashboard: `index.html`, its home-screen icon and its data in `site/data/`.
 - `pipeline/update.py` downloads new filings, reads each one and updates `site/data/`
-  (one `trades-<investor>.json` and `perf-<investor>.json` per member, plus `meta.json`,
+  (one `trades-<investor>.json`, `perf-<investor>.json` and `timing-<investor>.json` per member, plus `meta.json`,
   `docs.json` and `members.json`). `pipeline/investors.json` holds the settings and the members
   listed by hand; `members.py` finds every other member of the House or Senate who files. `senate.py` reads Senate reports; `ocr.py`
   reads scanned paper House reports; `sec.py` finds tickers from company names using the SEC's
   company list; `sec_filings.py` (fund managers, set aside for now) reads 13F and Form 4
-  filings; `perf.py` estimates performance. See `pipeline/README.md`.
+  filings; `perf.py` estimates performance; `timing.py` judges how well timed each purchase and sale
+  was against the S&P 500 (the Timing section and the best-timing ranking). See `pipeline/README.md`.
 - `mac/` has the scripts for running it on a Mac.
 - `.github/workflows/update-and-publish.yml` updates the data and publishes the site on GitHub.
 
@@ -87,8 +90,27 @@ To refresh by hand at any time: `./mac/update.sh`.
 
 From then on GitHub checks twice each weekday and commits new trades (and the daily
 performance update) to the repository.
-Once the GitHub copy is working, you can ask Claude to turn off the claude.ai scheduled task
-so you are not paying for the same check twice.
+
+## Making changes
+
+The repository is the master copy. GitHub saves new data to it twice each weekday, so a copy
+elsewhere (a Mac folder, a zip) falls behind: in GitHub Desktop, click **Fetch origin** and
+**Pull origin** before changing anything.
+
+- **A small edit:** open the file on github.com, click the pencil, edit, then **Commit changes**.
+- **A file Claude prepared:** open `https://github.com/Hallma-dot/congress-trades/upload/main/<folder>`
+  (for example `.../upload/main/site` for `index.html`, `.../upload/main/pipeline` for
+  `transcriptions.json` or `update.py`, or `.../upload/main` for this README), choose the file,
+  then **Commit changes**. It replaces the file of the same name.
+- **Handwritten reports:** the dashboard lists reports it could not read. On the 1st and 15th
+  a Claude scheduled task transcribes the clearly legible ones and sends `transcriptions.json`
+  with a notification; upload it to `pipeline`, then run the workflow.
+- Committing a change republishes the site. Changes to the data or to how it is read
+  (`pipeline/`) take effect at the next update: to run one now, open the **Actions** tab, choose
+  **Update trades and publish site → Run workflow**.
+- Never upload files from `site/data`: the update writes them, and an older copy would undo
+  newer trades.
+- `CLAUDE.md` has notes for Claude when it works on this project.
 
 ## Add another investor
 
