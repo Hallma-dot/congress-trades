@@ -238,13 +238,14 @@ code{overflow-wrap:anywhere}
 @media(max-width:600px){.drill{padding:8px 12px 6px}.drill .cols2{grid-template-columns:1fr}}
 /* timing: the stock against the S&P 500 before and after each trade */
 .tm-ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 2px}
-.tm-buy,.tm-sell{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.tm-buy{stroke:var(--buy)}.tm-sell{stroke:var(--sell)}
-.tm-rep{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 3}
+.tm-h{font:600 15px Inter,system-ui,sans-serif;fill:var(--ink)}
+.tm-v{font-size:13px;fill:var(--ink);font-variant-numeric:tabular-nums}.tm-v.on{font-weight:700}
+.tm-few{fill-opacity:.4}
+.tm-hov{fill:none;stroke:var(--axis);stroke-width:1.5}
 .tick.on{fill:var(--ink);font-weight:700}
 #tmSvg:focus-visible{outline-offset:6px}
 #tmList:empty{display:none}
 @media(max-width:600px){.tm-ctl .seg{flex:1 1 100%}}
-@media(forced-colors:active){.tm-buy,.tm-sell{stroke:CanvasText}.tm-sell{stroke-dasharray:5 3}}
 @media(forced-colors:active){.drill{border:1px solid CanvasText}.pf-copy,.pf-spy{stroke:CanvasText}}
 /* light/dark switch: follows the device until chosen; choosing the device's own mode follows it again */
 .theme-b{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--sh)}
@@ -350,13 +351,8 @@ code{overflow-wrap:anywhere}
    <div class="stats" id="tmStats"></div>
   </div>
   <div class="card">
-   <div class="card-h"><h3 id="tmTitle">The stocks against the S&amp;P 500, before and after each trade</h3></div>
-   <div class="legend" aria-label="Legend">
-    <span><svg width="28" height="12" aria-hidden="true"><path d="M2 6H26" class="tm-buy"/></svg>Stocks bought</span>
-    <span><svg width="28" height="12" aria-hidden="true"><path d="M2 6H26" class="tm-sell"/></svg>Stocks sold</span>
-    <span><svg width="28" height="12" aria-hidden="true"><path d="M1 6H27" class="pf-spy"/></svg>S&amp;P 500 (the zero line)</span>
-   </div>
-   <div class="fig" id="tmFig" style="height:300px"><svg id="tmSvg" role="img" tabindex="0" aria-label="The traded stocks against the S&amp;P 500"></svg><div class="tip" id="tipT"></div></div>
+   <div class="card-h"><h3 id="tmTitle">Points gained by the timing against the S&amp;P 500</h3></div>
+   <div class="fig" id="tmFig" style="height:310px"><svg id="tmSvg" role="img" tabindex="0" aria-label="What the timing gained against the S&amp;P 500"></svg><div class="tip" id="tipT"></div></div>
    <p class="lbl" id="tmLive" aria-live="polite"></p>
    <p class="note" id="tmNote" style="margin:8px 0 0"></p>
    <details class="tbl-d" style="margin-top:6px"><summary>Table of the chart</summary><div class="scroll"><table id="tmTable"></table></div></details>
@@ -507,7 +503,7 @@ code{overflow-wrap:anywhere}
    <p><b>Amounts are ranges.</b> Filers pick a band such as $250,001–$500,000, so totals here are shown as a low-to-high span. Exact share counts, prices and gains appear only when the filer wrote them in.</p>
    <p><b>Options.</b> Each purchase of call options is one row. When those calls are exercised the filer reports a separate stock purchase, shown as Exercised and matched to the purchase by ticker and expiry. A position counts as open until its expiry unless a sale or exercise has been reported.</p>
    <p><b>Performance is an estimate.</b> The Performance section copies the disclosed stock trades at the middle of each reported range and prices them with daily closes from Yahoo Finance, against the S&amp;P 500 (SPY). Option contracts aren't priced, and shares bought before these reports begin aren't known, so this shows how following the reports would have gone, not the investor's own returns. The member menu and the All members list can be sorted by the number of trades in reports filed in the last 12 months, counting trades restated in an amended report once; by how far this copy beat the S&amp;P 500 over the last 12 months, in percentage points (copies that held fewer than 5 different stocks in that time are listed apart, since one stock can then decide the result); or by trade timing, below.</p>
-   <p><b>Timing: who calls the market best.</b> The Timing section judges each purchase and sale by what the stock did next against the S&amp;P 500: a purchase was well timed if the stock then beat it, a sale if the stock then fell behind it. Options count by their bet (buying calls as buying, buying puts as selling). It shows the price on the trade date, the moves since, and the average path from 3 months before each trade to a year after, measured from the trade (foresight) or from the report (what a reader of the reports could have got). Members are ranked by their trades since 2025, 3 months after each trade, by the edge they show with 95% confidence, which keeps a few lucky trades from topping the list; members with fewer than 10 trades judged aren't ranked. Each trade counts the same whatever its size, and risk isn't allowed for. Good timing can come from skill, luck or knowledge the public lacks; this page can't tell which.</p>
+   <p><b>Timing: who calls the market best.</b> The Timing section judges each purchase and sale by what the stock did next against the S&amp;P 500: a purchase was well timed if the stock then beat it, a sale if the stock then fell behind it. Options count by their bet (buying calls as buying, buying puts as selling). It shows the price on the trade date, the moves since, and the average gain from the timing 1 week to 1 year later, for purchases and sales side by side, measured from the trade (foresight) or from the report (what a reader of the reports could have got). Members are ranked by their trades since 2025, 3 months after each trade, by the edge they show with 95% confidence, which keeps a few lucky trades from topping the list; members with fewer than 10 trades judged aren't ranked. Each trade counts the same whatever its size, and risk isn't allowed for. Good timing can come from skill, luck or knowledge the public lacks; this page can't tell which.</p>
    <p><b>Amendments and gifts.</b> When a later report restates a trade, only the newest version is counted (<span id="supN">0</span> restated so far). Shares given to a donor-advised fund are filed as sales; they are shown here as Donated.</p>
    <p><b>Sources.</b> Every row links to the original report: on the <a href="https://disclosures-clerk.house.gov/FinancialDisclosure">Clerk of the U.S. House</a> website (disclosures-clerk.house.gov) for representatives, the <a href="https://efdsearch.senate.gov/search/">Senate's Electronic Financial Disclosure</a> site (efdsearch.senate.gov) for senators, and <a href="https://www.sec.gov/edgar/search/">SEC EDGAR</a> for fund managers. This page is for information only and is not investment advice.</p>
   </div>
@@ -948,9 +944,9 @@ const tmFrom = () => tmB === 'trade' ? 'the trade' : 'the report';
 const tmWhen = () => `${WL[tmW]} after ${tmFrom()}`;
 const T95 = [[1, 6.314], [2, 2.920], [3, 2.353], [4, 2.132], [5, 2.015], [6, 1.943], [7, 1.895], [8, 1.860], [9, 1.833], [10, 1.812], [12, 1.782], [15, 1.753], [20, 1.725], [25, 1.708], [30, 1.697], [40, 1.684], [60, 1.671], [120, 1.658], [1000, 1.645]];
 const t95 = df => T95.filter(([d]) => d <= df).pop()[1];   // one-sided 95% Student's t, as in the pipeline
-function tmStat(D, side) {   // as timing.stats in the pipeline: trades started on the same day count as one for the confidence bound
+function tmStat(D, side, w = tmW) {   // as timing.stats in the pipeline: trades started on the same day count as one for the confidence bound
   const v = [];
-  for (const x of D) { if (side && x.s !== side) continue; const e = tmVal(x); if (e != null) v.push([x.s * e, tmB === 'trade' ? x.d : x.f]); }
+  for (const x of D) { if (side && x.s !== side) continue; const e = tmVal(x, w); if (e != null) v.push([x.s * e, tmB === 'trade' ? x.d : x.f]); }
   if (!v.length) return null;
   const m = v.reduce((s, a) => s + a[0], 0) / v.length, by = new Map();
   for (const [e, c] of v) by.set(c, (by.get(c) || 0) + e - m);
@@ -1003,9 +999,9 @@ function renderTiming() {
   if (p >= 0) line += ` Over all trades since ${esc(tmSince())}, 3 months after each: <a href="#members" data-tmrank>No. ${p + 1} of ${R.length}</a> members of Congress with ${TM_MIN} or more trades judged.`;
   $('#tmLatest').innerHTML = `<span class="lt">Latest</span><span>${line}</span>`;
   $('#tmStats').innerHTML = (A ? [
-    [ptsS(A.edge), `average edge over the S&P 500, ${when}`, 't-best'],
-    [B ? ptsS(B.edge) : '—', B ? `stocks bought, against the S&P 500 (${plural(B.n, 'purchase')})` : 'no purchases judged', B ? 't-buy' : ''],
-    [S ? ptsS(-S.edge) : '—', S ? `stocks sold, against the S&P 500 (${plural(S.n, 'sale')}); below zero is well timed` : 'no sales judged', S ? 't-sell' : ''],
+    [ptsS(A.edge), `average gain from the timing, against the S&P 500, ${when}`, 't-best'],
+    [B ? ptsS(B.edge) : '—', B ? `stocks bought: how far they then beat the S&P 500 (${plural(B.n, 'purchase')})` : 'no purchases judged', B ? 't-buy' : ''],
+    [S ? ptsS(S.edge) : '—', S ? `stocks sold: how far they then fell behind the S&P 500, the loss avoided (${plural(S.n, 'sale')})` : 'no sales judged', S ? 't-sell' : ''],
     [`${Math.round(100 * A.hit / A.n)}%`, `of ${plural(A.n, 'trade')} went the way they bet`, 't-hit'],
   ] : []).map(stTile).join('');
   reopen($('#tmStats'));
@@ -1024,98 +1020,82 @@ function tmList() {
   $('#tmMore').hidden = L.length <= tmN;
   $('#tmMore').textContent = `Show more (${L.length - Math.min(tmN, L.length)} left)`;
 }
-function tmSeries(side) {   // the average path of the stocks bought (side 1) or sold (side -1): stock minus S&P 500, in points
-  const tr = tmB === 'trade', A = tr ? tm.path : tm.win, offs = tr ? [...A.filter(o => o < 0), 0, ...A.filter(o => o > 0)] : [0, ...A];
-  const D = tmIn().filter(x => x.s === side && (tr ? x.p : x.q));
-  return offs.map(o => {
-    if (o === 0) return {o, v: D.length ? 0 : null, n: D.length};
-    const k = A.indexOf(o), V = D.map(x => (tr ? x.p : x.q)[k]).filter(v => v != null);
-    return {o, v: V.length ? V.reduce((s, v) => s + v, 0) / V.length : null, n: V.length};
-  });
+// The chart: two panels, stocks bought and stocks sold, on one scale. Each bar is the average gain from
+// the timing at one of the five windows: how far a purchase's stock then beat the S&P 500, or a sale's
+// stock then fell behind it (the loss avoided). Above 0, the timing paid.
+const WS = {5: '1W', 21: '1M', 63: '3M', 126: '6M', 252: '1Y'};
+const TM_SIDES = [[1, 'buy', 'Stocks bought', 'Above 0: the stock then beat the S&P 500'], [-1, 'sell', 'Stocks sold', 'Above 0: the stock then fell behind the S&P 500']];
+const tmBars = () => { const D = tmIn(); return TM_SIDES.map(([side, k, name, sub]) => ({side, k, name, sub, B: tm.win.map(w => ({w, st: tmStat(D, side, w)}))})); };
+function tmSays(side, v) {   // a bar's average, in words
+  const by = ptsA(v);
+  return side > 0 ? (v >= 0 ? `the stocks then beat the S&P 500 by ${by}` : `the stocks then trailed the S&P 500 by ${by}`)
+    : (v >= 0 ? `the stocks then fell behind the S&P 500 by ${by}, a loss avoided` : `the stocks then beat the S&P 500 by ${by}, a gain missed`);
 }
-const tmTick = o => o === 0 ? (tmB === 'trade' ? 'Trade' : 'Report') : (o < 0 ? '−' : '') + {5: '1W', 21: '1M', 42: '2M', 63: '3M', 126: '6M', 189: '9M', 252: '1Y'}[Math.abs(o)];
-const tmAt = o => o === 0 ? (tmB === 'trade' ? 'The trade day' : 'First trading day after the report') : `${WL[Math.abs(o)]} ${o < 0 ? 'before' : 'after'} ${tmFrom()}`;
 function drawTiming() {
-  const fig = $('#tmFig'), s = $('#tmSvg'), W = fig.clientWidth, narrow = W < 520;
+  const fig = $('#tmFig'), s = $('#tmSvg'), W = fig.clientWidth, narrow = W < 600;
   $('#tipT').style.display = 'none'; tmM = null;
   if (!tm || !W || $('#timing').hidden) { s.innerHTML = ''; return; }
-  const tr = tmB === 'trade';
-  $('#tmTitle').textContent = tr ? 'The stocks against the S&P 500, before and after each trade' : 'The stocks against the S&P 500, after each report';
-  const ser = [['buy', 'Bought', 'Stocks bought', tmSeries(1)], ['sell', 'Sold', 'Stocks sold', tmSeries(-1)]].map(([k, name, long, L]) => ({k, name, long, L})).filter(z => z.L.some(p => p.o !== 0 && p.v != null));
-  const H = narrow ? 260 : 300; if (fig.style.height !== H + 'px') fig.style.height = H + 'px';
-  if (!ser.length) { s.innerHTML = `<text class="tick" x="${f1(W / 2)}" y="60" text-anchor="middle">No trades in this period are old enough to chart.</text>`; $('#tmTable').innerHTML = ''; $('#tmNote').textContent = ''; return; }
-  const left = narrow ? 40 : 48, right = narrow ? 60 : 118, top = 30, bottom = H - 30;
-  const offs = ser[0].L.map(p => p.o), x0 = offs[0], x1 = offs[offs.length - 1];
+  const tr = tmB === 'trade', P = tmBars();
+  $('#tmTitle').textContent = `Points gained by the timing against the S&P 500, after each ${tr ? 'trade' : 'report'}`;
+  const ph = narrow ? 240 : 310, gap = 20, H = narrow ? 2 * ph + gap : ph;
+  if (fig.style.height !== H + 'px') fig.style.height = H + 'px';
+  if (!P.some(p => p.B.some(b => b.st))) { s.innerHTML = `<text class="tick" x="${f1(W / 2)}" y="60" text-anchor="middle">No trades in this period are old enough to judge.</text>`; $('#tmTable').innerHTML = ''; $('#tmNote').textContent = ''; return; }
+  const left = 44, colGap = 36, pw = narrow ? W - left - 4 : (W - left - colGap - 4) / 2, head = 50, foot = narrow ? 28 : 44;
   let lo = 0, hi = 0;
-  for (const z of ser) for (const p of z.L) if (p.v != null) { lo = Math.min(lo, p.v); hi = Math.max(hi, p.v); }
+  for (const p of P) for (const b of p.B) if (b.st) { lo = Math.min(lo, b.st.edge); hi = Math.max(hi, b.st.edge); }
+  const pad = (hi - lo) * .14 || 1; if (lo < 0) lo -= pad; if (hi > 0) hi += pad;   // room for the value labels
   const raw = (hi - lo) / 4 || 1, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(v => v >= raw) || 10 * mag;
   const y0 = Math.floor(lo / step) * step, y1 = Math.ceil(hi / step) * step || step;
-  const X = o => left + (o - x0) / (x1 - x0) * (W - left - right), Y = v => bottom - (v - y0) / (y1 - y0) * (bottom - top);
-  let h = '';
-  for (let v = y0; v <= y1 + step / 2; v += step) {
-    const y = f1(Y(v)), zero = Math.abs(v) < step / 100;
-    h += `<line class="${zero ? 'pf-spy' : 'grid'}" x1="${left}" x2="${W - right + 6}" y1="${y}" y2="${y}"/><text class="tick" x="${left - 6}" y="${f1(+y + 4)}" text-anchor="end">${zero ? '0' : (v > 0 ? '+' : '−') + +Math.abs(v).toFixed(1)}</text>`;
-  }
-  h += `<text class="tick" x="${left}" y="${top - 14}">Points ahead of the S&amp;P 500</text>`;
-  // the window the figures above use, and where the report typically came
-  const xs = f1(X(tmW));
-  h += `<rect class="selbg" x="${f1(xs - 7)}" y="${top - 4}" width="14" height="${bottom - top + 4}" rx="4"/>`;
-  h += `<line class="pf-x" x1="${f1(X(0))}" x2="${f1(X(0))}" y1="${top - 4}" y2="${bottom}"/>`;
-  // x labels by importance (the chosen window, the trade, then the rest), leaving out any that would overlap
-  const placed = [];
-  for (const o of [tmW, 0, 63, 252, 126, -63, 21, 189, -21, 5].filter((o, i, a) => offs.includes(o) && a.indexOf(o) === i)) {
-    const t = tmTick(o), x = X(o), w = t.length * 7.5 + 10;
-    if (placed.some(p => Math.abs(p.x - x) < (p.w + w) / 2)) continue;
-    placed.push({x, w});
-    h += `<text class="tick${o === tmW ? ' on' : ''}" x="${f1(x)}" y="${bottom + 18}" text-anchor="middle">${t}</text>`;
-  }
-  const lags = tr ? tmIn().filter(x => x.f && x.p).map(x => (pd(x.f) - pd(x.d)) / DAY) : [];
-  const lag = median(lags), lo2 = lag == null ? null : Math.round(lag * 252 / 365);
-  if (lo2 != null && lo2 > 2 && lo2 < x1) h += `<line class="tm-rep" x1="${f1(X(lo2))}" x2="${f1(X(lo2))}" y1="${top - 4}" y2="${bottom}"/><text class="tick" x="${f1(X(lo2) + 4)}" y="${top + 8}">${narrow ? 'Report' : 'Typical report'}</text>`;
-  // the lines, with a dot at each point measured
-  for (const z of ser) {
-    const P = z.L.filter(p => p.v != null);
-    h += `<path class="tm-${z.k}" d="M${P.map(p => f1(X(p.o)) + ' ' + f1(Y(p.v))).join('L')}"/>`;
-    h += P.map(p => `<circle class="m-${z.k} mk" cx="${f1(X(p.o))}" cy="${f1(Y(p.v))}" r="4"/>`).join('');
-  }
-  // end labels, held apart
-  const ends = ser.map(z => { const p = z.L.filter(p => p.v != null).pop(); return {z, p, y: Y(p.v)}; });
-  if (ends.length === 2) { const gap = narrow ? 30 : 17, [a, b] = ends; if (Math.abs(a.y - b.y) < gap) { const m = (a.y + b.y) / 2, up = a.y <= b.y ? -1 : 1; a.y = m + up * gap / 2; b.y = m - up * gap / 2; } }
-  for (const {z, p, y} of ends) {
-    const x = f1(X(p.o) + 8);
-    h += narrow ? `<text class="pf-lab" x="${x}" y="${f1(y - 2)}">${z.name}<tspan x="${x}" dy="14">${esc(ptsS(p.v).replace(' pts', ''))}</tspan></text>`
-      : `<text class="pf-lab" x="${x}" y="${f1(y + 4)}">${z.name} ${esc(ptsS(p.v))}</text>`;
-  }
-  h += `<g id="tmHover" style="display:none"><line class="pf-x" y1="${top - 4}" y2="${bottom}"/>${ser.map(z => `<circle r="5.5" class="m-${z.k} pf-dot"/>`).join('')}</g>`;
-  h += `<rect x="${left - 6}" y="${top - 6}" width="${W - left - right + 12}" height="${bottom - top + 6}" fill="transparent"/>`;
-  s.innerHTML = h;
-  const at = p => p.v == null ? 'none this old' : `${ptsS(p.v)} (${plural(p.n, 'trade')})`;
-  const j = offs.indexOf(tmW);
-  s.setAttribute('aria-label', `The traded stocks against the S&P 500, in points, ${tr ? 'from 3 months before to 1 year after each trade' : 'up to 1 year after each report'}. ${tmWhen()}: ${ser.map(z => `${z.long.toLowerCase()} ${at(z.L[j])}`).join(', ')}.`);
-  $('#tmNote').textContent = `Averages: each line starts at 0 on the ${tr ? 'trade date' : 'first trading day after the report'} and shows how far the stocks then were ahead of (above 0) or behind (below 0) the S&P 500. A well-timed purchase rises above the line; a well-timed sale falls below it.${tr ? ' The part before the trade shows what the stocks had done leading up to it.' : ''}${lo2 != null && tr ? ` Reports came a median ${plural(Math.round(lag), 'day')} after the trade.` : ''} Slide across the chart to read each point; with the keyboard, focus it and use the arrow keys.`;
-  $('#tmTable').innerHTML = `<thead><tr><th>When</th>${ser.map(z => `<th class="num">${esc(z.long)}</th>`).join('')}</tr></thead><tbody>${offs.map((o, i) => `<tr><td>${esc(tmAt(o))}</td>${ser.map(z => `<td class="num">${esc(at(z.L[i]))}</td>`).join('')}</tr>`).join('')}</tbody>`;
-  tmM = {offs, X, Y, ser};
-  if (tmI != null && tmI < offs.length) tmShow(tmI); else tmI = null;
+  let bg = '', grid = '', marks = '', over = '';
+  const hits = [];
+  P.forEach((p, pi) => {
+    const ox = narrow ? left : left + pi * (pw + colGap), oy = narrow ? pi * (ph + gap) : 0;
+    const top = oy + head, bottom = oy + ph - foot, Y = v => bottom - (v - y0) / (y1 - y0) * (bottom - top), yz = Y(0);
+    over += `<text class="tm-h" x="${f1(ox)}" y="${oy + 16}">${esc(p.name)}</text><text class="tick" x="${f1(ox)}" y="${oy + 35}">${esc(p.sub)}</text>`;
+    for (let v = y0; v <= y1 + step / 2; v += step) {
+      const y = f1(Y(v)), zero = Math.abs(v) < step / 100;
+      if (!zero) grid += `<line class="grid" x1="${f1(ox)}" x2="${f1(ox + pw)}" y1="${y}" y2="${y}"/>`;
+      if (pi === 0 || narrow) grid += `<text class="tick" x="${f1(ox - 6)}" y="${f1(+y + 4)}" text-anchor="end">${zero ? '0' : (v > 0 ? '+' : '−') + +Math.abs(v).toFixed(1)}</text>`;
+    }
+    const slot = pw / p.B.length, bw = Math.min(46, slot * .58);
+    p.B.forEach((b, i) => {
+      const cx = ox + slot * (i + .5), sel = b.w === tmW, j = hits.length;
+      if (sel) bg += `<rect class="selbg" x="${f1(cx - slot / 2 + 3)}" y="${top - 8}" width="${f1(slot - 6)}" height="${f1(bottom - top + 34)}" rx="10"/>`;
+      if (b.st) {
+        const v = b.st.edge, y = Y(v), up = v >= 0;
+        marks += rr(cx - bw / 2, up ? y : yz, bw, Math.abs(y - yz), up ? 4 : 0, up ? 0 : 4, `m-${p.k}${b.st.n < TM_MIN ? ' tm-few' : ''}`);
+        over += `<text class="tm-v${sel ? ' on' : ''}" x="${f1(cx)}" y="${f1(up ? y - 6 : y + 15)}" text-anchor="middle">${esc(ptsS(v).replace(' pts', ''))}</text>`;
+      } else over += `<text class="tick" x="${f1(cx)}" y="${f1(yz - 6)}" text-anchor="middle">–</text>`;
+      over += `<text class="tick${sel ? ' on' : ''}" x="${f1(cx)}" y="${f1(bottom + 18)}" text-anchor="middle">${WS[b.w]}</text>`;
+      if (!narrow) over += `<text class="tick" x="${f1(cx)}" y="${f1(bottom + 35)}" text-anchor="middle" style="font-size:12px">${b.st ? esc(plural(b.st.n, 'trade')) : 'too soon'}</text>`;
+      over += `<rect data-t="${j}" x="${f1(cx - slot / 2)}" y="${top - 8}" width="${f1(slot)}" height="${f1(bottom - top + foot + 8)}" fill="transparent" style="cursor:pointer"/>`;
+      hits.push({p, b, x: cx, y: b.st ? Math.min(Y(b.st.edge), yz) : yz, slot, top, bottom});
+    });
+    grid += `<line class="axis0" x1="${f1(ox)}" x2="${f1(ox + pw)}" y1="${f1(yz)}" y2="${f1(yz)}"/>`;
+  });
+  // the zero line goes over the bars, so each bar sits on it
+  s.innerHTML = bg + grid.replace(/<line class="axis0"[^>]*>/g, '') + marks + (grid.match(/<line class="axis0"[^>]*>/g) || []).join('') + `<rect id="tmHov" class="tm-hov" rx="10" style="display:none"/>` + over;
+  const few = P.some(p => p.B.some(b => b.st && b.st.n < TM_MIN));
+  const lag = tr ? median(tmIn().filter(x => x.f && x.p).map(x => (pd(x.f) - pd(x.d)) / DAY)) : null;
+  s.setAttribute('aria-label', `Points gained by the timing against the S&P 500, ${tmWhen()}: ${P.map(p => { const b = p.B.find(b => b.w === tmW); return `${p.name.toLowerCase()} ${b && b.st ? ptsS(b.st.edge) : 'none this old'}`; }).join(', ')}. Above 0 means well timed.`);
+  $('#tmNote').textContent = `Each bar averages the trades in this period that are old enough to judge, measured from ${tr ? 'the close on the trade date' : 'the first trading day after the report'}. Above 0, the timing paid: a purchase whose stock then beat the S&P 500, or a sale whose stock then fell behind it. ${few ? 'Pale bars average fewer than 10 trades, so luck can easily decide them. ' : ''}${lag != null ? `Reports came a median ${plural(Math.round(lag), 'day')} after the trade. ` : ''}Hover over or tap a bar for details; tapping also uses that time for the figures above and the list below.`;
+  $('#tmTable').innerHTML = `<thead><tr><th>After ${esc(tmFrom())}</th>${P.map(p => `<th class="num">${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${tm.win.map((w, i) => `<tr><td>${esc(WL[w])}</td>${P.map(p => { const st = p.B[i].st; return `<td class="num">${st ? `${esc(ptsS(st.edge))} <span class="nm">(${esc(st.hit)} of ${esc(plural(st.n, 'trade'))} well timed)</span>` : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
+  tmM = {hits};
+  if (tmI != null && tmI < hits.length) tmShow(tmI); else tmI = null;
 }
 function tmShow(j) {
   if (!tmM) return;
-  const {offs, X, Y, ser} = tmM; j = Math.max(0, Math.min(offs.length - 1, j)); tmI = j;
-  const g = $('#tmHover'); if (!g) return;
-  const o = offs[j], x = f1(X(o)), [ln, ...dots] = g.children;
-  g.style.display = ''; ln.setAttribute('x1', x); ln.setAttribute('x2', x);
-  ser.forEach((z, k) => { const p = z.L[j]; dots[k].style.display = p.v == null ? 'none' : ''; if (p.v != null) { dots[k].setAttribute('cx', x); dots[k].setAttribute('cy', f1(Y(p.v))); } });
-  const rows = ser.map(z => { const p = z.L[j]; return `${z.long}: ${p.v == null ? 'none this old' : `${esc(ptsS(p.v))} (${esc(plural(p.n, 'trade'))})`}`; });
-  const ys = ser.map(z => z.L[j].v).filter(v => v != null);
-  showTip($('#tipT'), $('#tmFig'), +x, ys.length ? Math.min(...ys.map(Y)) : Y(0), `<b>${esc(tmAt(o))}</b><br>${rows.join('<br>')}<div class="d">Against the S&amp;P 500, in points</div>`);
-  $('#tmLive').textContent = `${tmAt(o)}: ${ser.map(z => { const p = z.L[j]; return `${z.long.toLowerCase()} ${p.v == null ? 'none this old' : ptsS(p.v)}`; }).join(', ')}.`;
+  j = Math.max(0, Math.min(tmM.hits.length - 1, j)); tmI = j;
+  const {p, b, x, y, slot, top, bottom} = tmM.hits[j], st = b.st, hv = $('#tmHov');
+  if (hv) { hv.setAttribute('x', f1(x - slot / 2 + 3)); hv.setAttribute('y', top - 8); hv.setAttribute('width', f1(slot - 6)); hv.setAttribute('height', f1(bottom - top + 34)); hv.style.display = ''; }
+  const head = `${p.name}, ${WL[b.w]} after ${tmFrom()}`;
+  const body = st ? `${ptsS(st.edge)} on average: ${tmSays(p.side, st.edge)}.` : 'No trades in this period are this old yet.';
+  showTip($('#tipT'), $('#tmFig'), x, y, `<b>${esc(head)}</b><br>${esc(body)}${st ? `<div class="d">${esc(st.hit)} of ${esc(plural(st.n, p.side > 0 ? 'purchase' : 'sale'))} well timed${st.n < TM_MIN ? '. So few can easily be luck.' : ''}</div>` : ''}`);
+  $('#tmLive').textContent = `${head}: ${body}`;
 }
-function tmPoint(e) {
-  if (!tmM) return;
-  const r = $('#tmSvg').getBoundingClientRect(), {offs, X} = tmM, x = e.clientX - r.left;
-  let b = 0; offs.forEach((o, i) => { if (Math.abs(X(o) - x) < Math.abs(X(offs[b]) - x)) b = i; });
-  tmShow(b);
-}
-function tmHide() { const g = $('#tmHover'); if (g) g.style.display = 'none'; $('#tipT').style.display = 'none'; tmI = null; }
+function tmPoint(e) { const el = e.target.closest('[data-t]'); if (el) tmShow(+el.dataset.t); else tmHide(); }
+function tmHide() { const hv = $('#tmHov'); if (hv) hv.style.display = 'none'; $('#tipT').style.display = 'none'; tmI = null; }
+function tmPick(j) { const h = tmM && tmM.hits[j]; if (!h || h.b.w === tmW) return; tmW = h.b.w; tmN = 12; tmI = j; renderTiming(); }
 
 // ---- activity: period stats and the buy/sell bar chart
 function renderStats() {
@@ -1587,13 +1567,16 @@ psv.addEventListener('keydown', e => {
 });
 psv.addEventListener('blur', pfHide);
 const tsv = $('#tmSvg');
-tsv.addEventListener('pointermove', tmPoint); tsv.addEventListener('pointerdown', e => { e.preventDefault(); tmPoint(e); });
+tsv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') tmPoint(e); });
+tsv.addEventListener('click', e => { const el = e.target.closest('[data-t]'); if (el) { tmShow(+el.dataset.t); tmPick(+el.dataset.t); } else tmHide(); });
 tsv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') tmHide(); });
 tsv.addEventListener('keydown', e => {
   if (!tmM) return;
-  const cur = tmI == null ? tmM.offs.indexOf(tmW) : tmI;
-  const to = {ArrowLeft: cur - 1, ArrowRight: cur + 1, Home: 0, End: tmM.offs.length - 1}[e.key];
-  if (to != null) { e.preventDefault(); tmShow(to); } else if (e.key === 'Escape') tmHide();
+  const n = tmM.hits.length, cur = tmI == null ? tmM.hits.findIndex(h => h.b.w === tmW) : tmI;
+  const to = {ArrowLeft: cur - 1, ArrowRight: cur + 1, Home: 0, End: n - 1}[e.key];
+  if (to != null) { e.preventDefault(); tmShow(to); }
+  else if ((e.key === 'Enter' || e.key === ' ') && tmI != null) { e.preventDefault(); tmPick(tmI); }
+  else if (e.key === 'Escape') tmHide();
 });
 tsv.addEventListener('blur', tmHide);
 $('#tmWin').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tmW = +b.dataset.w; tmN = 12; renderTiming(); } });
