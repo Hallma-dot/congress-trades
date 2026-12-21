@@ -239,11 +239,11 @@ code{overflow-wrap:anywhere}
 /* timing: the stock against the S&P 500 before and after each trade */
 .tm-ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 2px}
 .tm-h{font:600 15px Inter,system-ui,sans-serif;fill:var(--ink)}
-.tm-v{font-size:13px;fill:var(--ink);font-variant-numeric:tabular-nums}.tm-v.on{font-weight:700}
+.tm-v{font-size:13px;fill:var(--ink);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}.tm-v.on{font-weight:700}
 .tm-few{fill-opacity:.4}
 .tm-hov{fill:none;stroke:var(--axis);stroke-width:1.5}
 .tick.on{fill:var(--ink);font-weight:700}
-#tmSvg:focus-visible{outline-offset:6px}
+#tmSvg:focus-visible{outline-offset:6px}#tmSvg text{pointer-events:none}
 #tmList:empty{display:none}
 @media(max-width:600px){.tm-ctl .seg{flex:1 1 100%}}
 @media(forced-colors:active){.drill{border:1px solid CanvasText}.pf-copy,.pf-spy{stroke:CanvasText}}
@@ -351,8 +351,13 @@ code{overflow-wrap:anywhere}
    <div class="stats" id="tmStats"></div>
   </div>
   <div class="card">
-   <div class="card-h"><h3 id="tmTitle">Points gained by the timing against the S&amp;P 500</h3></div>
-   <div class="fig" id="tmFig" style="height:310px"><svg id="tmSvg" role="img" tabindex="0" aria-label="What the timing gained against the S&amp;P 500"></svg><div class="tip" id="tipT"></div></div>
+   <div class="card-h"><h3 id="tmTitle">Did the trades pay off? Outcome against the S&amp;P 500 after each trade</h3></div>
+   <div class="legend" aria-label="Legend">
+    <span><svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" rx="3" class="m-buy"/></svg>Purchases</span>
+    <span><svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" rx="3" class="m-sell"/></svg>Sales</span>
+    <span>Above 0: a good outcome</span>
+   </div>
+   <div class="fig" id="tmFig" style="height:330px"><svg id="tmSvg" role="img" tabindex="0" aria-label="Outcome of the trades against the S&amp;P 500"></svg><div class="tip" id="tipT"></div></div>
    <p class="lbl" id="tmLive" aria-live="polite"></p>
    <p class="note" id="tmNote" style="margin:8px 0 0"></p>
    <details class="tbl-d" style="margin-top:6px"><summary>Table of the chart</summary><div class="scroll"><table id="tmTable"></table></div></details>
@@ -492,7 +497,7 @@ code{overflow-wrap:anywhere}
    <p><b>Form 4 trades.</b> These are exact: the day, the number of shares and the average price paid or received. They also appear in the next quarter's change, so the two overlap.</p>
    <p><b>Kept confidential.</b> The SEC lets a manager delay disclosing a holding it is still building. When it is revealed later in an amended report, it is added to its quarter here, marked with the later date it was made public.</p>
    <p><b>Performance is an estimate.</b> The Performance section holds what each report lists, priced with daily closes from Yahoo Finance, against the S&amp;P 500 (SPY). It shows how following the reports would have gone, not the fund's own returns, which also include cash, bonds and whole companies.</p>
-   <p><b>Timing.</b> Form 4 purchases and sales are judged by what the stock did next against the S&amp;P 500: a purchase was well timed if the stock then beat it, a sale if it then fell behind. Quarterly 13F changes are left out, since their days aren't known.</p>
+   <p><b>Timing.</b> Form 4 purchases and sales are judged by what the stock did next against the S&amp;P 500, where above 0 is a good outcome: a purchase whose stock then did better than the S&amp;P 500, or a sale whose stock then did worse. Quarterly 13F changes are left out, since their days aren't known.</p>
    <p><b>Sources.</b> Every row links to the original filing on <a href="https://www.sec.gov/edgar/search/">SEC EDGAR</a>. This page is for information only and is not investment advice.</p>
   </div>
   <div class="cols" id="howCongress">
@@ -503,7 +508,7 @@ code{overflow-wrap:anywhere}
    <p><b>Amounts are ranges.</b> Filers pick a band such as $250,001–$500,000, so totals here are shown as a low-to-high span. Exact share counts, prices and gains appear only when the filer wrote them in.</p>
    <p><b>Options.</b> Each purchase of call options is one row. When those calls are exercised the filer reports a separate stock purchase, shown as Exercised and matched to the purchase by ticker and expiry. A position counts as open until its expiry unless a sale or exercise has been reported.</p>
    <p><b>Performance is an estimate.</b> The Performance section copies the disclosed stock trades at the middle of each reported range and prices them with daily closes from Yahoo Finance, against the S&amp;P 500 (SPY). Option contracts aren't priced, and shares bought before these reports begin aren't known, so this shows how following the reports would have gone, not the investor's own returns. The member menu and the All members list can be sorted by the number of trades in reports filed in the last 12 months, counting trades restated in an amended report once; by how far this copy beat the S&amp;P 500 over the last 12 months, in percentage points (copies that held fewer than 5 different stocks in that time are listed apart, since one stock can then decide the result); or by trade timing, below.</p>
-   <p><b>Timing: who calls the market best.</b> The Timing section judges each purchase and sale by what the stock did next against the S&amp;P 500: a purchase was well timed if the stock then beat it, a sale if the stock then fell behind it. Options count by their bet (buying calls as buying, buying puts as selling). It shows the price on the trade date, the moves since, and the average gain from the timing 1 week to 1 year later, for purchases and sales side by side, measured from the trade (foresight) or from the report (what a reader of the reports could have got). Members are ranked by their trades since 2025, 3 months after each trade, by the edge they show with 95% confidence, which keeps a few lucky trades from topping the list; members with fewer than 10 trades judged aren't ranked. Each trade counts the same whatever its size, and risk isn't allowed for. Good timing can come from skill, luck or knowledge the public lacks; this page can't tell which.</p>
+   <p><b>Timing: who calls the market best.</b> The Timing section judges each purchase and sale by what the stock did next against the S&amp;P 500, as an outcome in points where above 0 is always good: a good buy is one whose stock then did better than the S&amp;P 500, a good sale one whose stock then did worse (a loss avoided). Options count by their bet (buying calls as buying, buying puts as selling). It shows the price on the trade date, the moves since, and how the stocks bought and sold did against the S&amp;P 500 1 week to 1 year later, side by side, measured from the trade (foresight) or from the report (what a reader of the reports could have got). Members are ranked by their trades since 2025, 3 months after each trade, by the edge they show with 95% confidence, which keeps a few lucky trades from topping the list; members with fewer than 10 trades judged aren't ranked. Each trade counts the same whatever its size, and risk isn't allowed for. Good timing can come from skill, luck or knowledge the public lacks; this page can't tell which.</p>
    <p><b>Amendments and gifts.</b> When a later report restates a trade, only the newest version is counted (<span id="supN">0</span> restated so far). Shares given to a donor-advised fund are filed as sales; they are shown here as Donated.</p>
    <p><b>Sources.</b> Every row links to the original report: on the <a href="https://disclosures-clerk.house.gov/FinancialDisclosure">Clerk of the U.S. House</a> website (disclosures-clerk.house.gov) for representatives, the <a href="https://efdsearch.senate.gov/search/">Senate's Electronic Financial Disclosure</a> site (efdsearch.senate.gov) for senators, and <a href="https://www.sec.gov/edgar/search/">SEC EDGAR</a> for fund managers. This page is for information only and is not investment advice.</p>
   </div>
@@ -963,17 +968,19 @@ function tmRow(x) {
   const price = x.c != null ? (x.k === 'stock' ? ' at ' : ' · stock at ') + usd(x.c) : '';
   const size = x.a[1] > x.a[0] ? `${$$(x.a[0])}–${$$(x.a[1])}` : x.a[0] ? $$(x.a[0]) : '';
   const since = z ? `since: stock ${sgn(z[0] / 100)}, S&P 500 ${sgn(z[1] / 100)}` : x.p == null ? 'exact trade date not reported' : '';
-  const r = e == null ? `<span class="nm">${tmB === 'trade' && x.p == null ? 'date unclear' : 'too recent'}</span>` : `<span class="dir ${x.s * e >= 0 ? 'up' : 'dn'}">${esc(ptsS(x.s * e))}</span>`;
+  const o = e == null ? null : x.s * e, what = x.k === 'stock' ? (x.s > 0 ? 'buy' : 'sale') : 'option bet';
+  const r = o == null ? `<span class="nm">${tmB === 'trade' && x.p == null ? 'date unclear' : 'too recent'}</span>` : `<span class="dir ${o >= 0 ? 'up' : 'dn'}">${esc(ptsS(o))}</span><br><span class="nm">${o >= 0 ? 'good' : 'poor'} ${what}</span>`;
   return `<li><span class="tk">${esc(x.t)}</span><span class="who2"><span>${esc(tmVerb(x))} ${esc(fmtS(x.d))}${esc(price)}${x.n > 1 ? ' · ' + esc(plural(x.n, 'trade')) : ''}</span><span class="nm">${esc([size, since].filter(Boolean).join(' · '))}</span></span><span class="r">${r}</span></li>`;
 }
 const tmBW = (L, k = 5) => L.length ? `<h4>Best</h4><ul class="mini">${L.slice(0, k).map(tmRow).join('')}</ul>${L.length > k ? `<h4>Worst</h4><ul class="mini">${L.slice(Math.max(k, L.length - k)).reverse().map(tmRow).join('')}</ul>` : ''}` : '<p class="note">None judged in this period.</p>';
-const tmKey = () => `<p class="note">▲ well timed, ▼ badly timed: points the stock moved the way the trade bet, against the S&amp;P 500, ${esc(tmWhen())}. Prices are the close on the trade date.</p>`;
+const tmKeyText = () => `Outcome in points against the S&amp;P 500, ${esc(tmWhen())}: above 0 (▲) is good. A good buy: the stock then did better than the S&amp;P 500. A good sale: the stock then did worse, a loss avoided. Prices are the close on the trade date.`;
+const tmKey = () => `<p class="note">${tmKeyText()}</p>`;
 Object.assign(DRILL, {
   't-best': () => ({title: `Best and worst calls, ${tmWhen()}`, html: tmBW(tmJudged()) + tmKey()}),
   't-buy': () => ({title: `Stocks bought, ${tmWhen()}`, html: tmBW(tmJudged(1), 6) + tmKey()}),
   't-sell': () => ({title: `Stocks sold, ${tmWhen()}`, html: tmBW(tmJudged(-1), 6) + tmKey()}),
   't-hit': () => { const D = tmIn(), A = tmStat(D), B = tmStat(D, 1), S = tmStat(D, -1);
-    return {title: 'How often the trades went the way they bet', html: `<ul class="mini">${B ? `<li><span class="tk">Buys</span><span class="who2"><span>${esc(B.hit)} of ${esc(plural(B.n, 'purchase'))}: the stock then beat the S&amp;P 500</span></span><span class="r">${Math.round(100 * B.hit / B.n)}%</span></li>` : ''}${S ? `<li><span class="tk">Sales</span><span class="who2"><span>${esc(S.hit)} of ${esc(plural(S.n, 'sale'))}: the stock then fell behind it</span></span><span class="r">${Math.round(100 * S.hit / S.n)}%</span></li>` : ''}</ul><p class="note">Judged ${esc(tmWhen())}. Half would be expected by chance. Trades made on the same day tend to move together, so for the confidence figure they count as one: ${esc(plural(A.n, 'trade'))} on ${esc(plural(A.days, 'day'))}.${A.lo != null ? ` With 95% confidence the average edge is at least ${esc(ptsS(A.lo))}.` : ''}</p>`}; },
+    return {title: 'How often the outcome was good', html: `<ul class="mini">${B ? `<li><span class="tk">Buys</span><span class="who2"><span>${esc(B.hit)} of ${esc(plural(B.n, 'purchase'))} were good buys: the stock then did better than the S&amp;P 500</span></span><span class="r">${Math.round(100 * B.hit / B.n)}%</span></li>` : ''}${S ? `<li><span class="tk">Sales</span><span class="who2"><span>${esc(S.hit)} of ${esc(plural(S.n, 'sale'))} were good sales: the stock then did worse than the S&amp;P 500</span></span><span class="r">${Math.round(100 * S.hit / S.n)}%</span></li>` : ''}</ul><p class="note">Judged ${esc(tmWhen())}. Half would be expected by chance. Trades made on the same day tend to move together, so for the confidence figure they count as one: ${esc(plural(A.n, 'trade'))} on ${esc(plural(A.days, 'day'))}.${A.lo != null ? ` With 95% confidence the average outcome is at least ${esc(ptsS(A.lo))}.` : ''}</p>`}; },
 });
 function renderTiming() {
   const has = !!(tm && tm.decisions && tm.decisions.length);
@@ -987,26 +994,25 @@ function renderTiming() {
   else if (!A) line = `It is too soon to judge the ${esc(plural(D.length, 'trade'))} in this period ${esc(when)}. Pick a shorter time or a longer period.`;
   else {
     const W1 = esc(when[0].toUpperCase() + when.slice(1)), across = `on average across ${esc(plural(A.n, 'trade'))}`;
-    const how = A.edge >= 0 ? `${W1}, the stocks had moved the way each trade bet (up after a purchase, down after a sale) by ${esc(ptsA(A.edge))} more than the S&amp;P 500, ${across}.`
-      : `${W1}, the stocks had moved against the way each trade bet (up after a purchase, down after a sale) by ${esc(ptsA(A.edge))} compared with the S&amp;P 500, ${across}.`;
+    const how = `${W1}, the average outcome was ${esc(ptsS(A.edge).replace('pts', 'points'))} against the S&amp;P 500, ${across} (above 0 is good: buys whose stocks then did better than the market, sales whose stocks then did worse).`;
     const low = A.lo == null ? '' : (A.lo < 0 ? '−' : '+') + ptsA(A.lo);
     line = A.n < TM_MIN ? `<b>Too few trades to judge.</b> ${how} So few can easily be luck.`
-      : A.lo > 0 ? `<b>Better than the market.</b> ${how} Allowing for chance (95% confidence), the edge is at least ${esc(low)}.`
-      : A.edge > 0 ? `<b>Not clearly better than chance.</b> ${how} That could be luck: allowing for chance (95% confidence), the edge could be as low as ${esc(low)}.`
+      : A.lo > 0 ? `<b>Better than the market.</b> ${how} Allowing for chance (95% confidence), it is at least ${esc(low)}.`
+      : A.edge > 0 ? `<b>Not clearly better than chance.</b> ${how} That could be luck: allowing for chance (95% confidence), it could be as low as ${esc(low)}.`
       : `<b>No edge.</b> ${how}`;
   }
   const R = tmRanked(), p = R.indexOf(inv);
   if (p >= 0) line += ` Over all trades since ${esc(tmSince())}, 3 months after each: <a href="#members" data-tmrank>No. ${p + 1} of ${R.length}</a> members of Congress with ${TM_MIN} or more trades judged.`;
   $('#tmLatest').innerHTML = `<span class="lt">Latest</span><span>${line}</span>`;
   $('#tmStats').innerHTML = (A ? [
-    [ptsS(A.edge), `average gain from the timing, against the S&P 500, ${when}`, 't-best'],
-    [B ? ptsS(B.edge) : '—', B ? `stocks bought: how far they then beat the S&P 500 (${plural(B.n, 'purchase')})` : 'no purchases judged', B ? 't-buy' : ''],
-    [S ? ptsS(S.edge) : '—', S ? `stocks sold: how far they then fell behind the S&P 500, the loss avoided (${plural(S.n, 'sale')})` : 'no sales judged', S ? 't-sell' : ''],
-    [`${Math.round(100 * A.hit / A.n)}%`, `of ${plural(A.n, 'trade')} went the way they bet`, 't-hit'],
+    [ptsS(A.edge), `average outcome of all trades against the S&P 500, ${when}; above 0 is good`, 't-best'],
+    [B ? ptsS(B.edge) : '—', B ? `purchases (${plural(B.n, 'trade')}): above 0, the stocks then did better than the S&P 500` : 'no purchases judged', B ? 't-buy' : ''],
+    [S ? ptsS(S.edge) : '—', S ? `sales (${plural(S.n, 'trade')}): above 0, the stocks then did worse than the S&P 500, a loss avoided` : 'no sales judged', S ? 't-sell' : ''],
+    [`${Math.round(100 * A.hit / A.n)}%`, `of ${plural(A.n, 'trade')} had a good outcome`, 't-hit'],
   ] : []).map(stTile).join('');
   reopen($('#tmStats'));
   const n = tm.notes || {};
-  $('#tmHow').innerHTML = `Each purchase or sale is compared with the S&amp;P 500 over the same days: the stock's return minus that of the S&amp;P 500 fund (SPY), both with dividends, from the close on the trade date (with “From the report”, from the close on the first trading day after the report was filed, which a reader of the reports could have acted on). A purchase is well timed if the stock then beat the S&amp;P 500; a sale, if the stock then fell behind it. Buying calls or selling puts counts as a bet that the stock rises, and buying puts or selling calls as a bet that it falls. Trades in the same stock, on the same day, in the same direction count once. Left out: exercised options, gifts and exchanges, and S&amp;P 500 index funds; trades reported with a range of dates count only from the report${n.undated ? ` (${esc(plural(n.undated, 'trade'))})` : ''}. Each trade counts the same, whatever its size, and the figures don't allow for how risky each stock is: a volatile stock can beat or trail the market by far more than a steady one. The 95% confidence figure counts trades made on the same day as one, since they tend to move together. Months are trading months: 1 month is 21 trading days, 3 months 63, 1 year 252. ${n.unpriced && n.unpriced.length ? 'No price history for ' + esc(n.unpriced.join(', ')) + ' (delisted or renamed); left out. ' : ''}Prices: daily closes from Yahoo Finance, through ${esc(fmt(tm.asOf))}. How well trades were timed in the past says nothing certain about the future, and this is not investment advice.`;
+  $('#tmHow').innerHTML = `Each purchase or sale is compared with the S&amp;P 500 over the same days: the stock's return minus that of the S&amp;P 500 fund (SPY), both with dividends, from the close on the trade date (with “From the report”, from the close on the first trading day after the report was filed, which a reader of the reports could have acted on). Each trade's outcome is in points, where above 0 is good: for a purchase, how far the stock then did better than the S&amp;P 500; for a sale, how far it then did worse (the loss avoided). Buying calls or selling puts counts as a bet that the stock rises, and buying puts or selling calls as a bet that it falls. Trades in the same stock, on the same day, in the same direction count once. Left out: exercised options, gifts and exchanges, and S&amp;P 500 index funds; trades reported with a range of dates count only from the report${n.undated ? ` (${esc(plural(n.undated, 'trade'))})` : ''}. Each trade counts the same, whatever its size, and the figures don't allow for how risky each stock is: a volatile stock can beat or trail the market by far more than a steady one. The 95% confidence figure counts trades made on the same day as one, since they tend to move together. Months are trading months: 1 month is 21 trading days, 3 months 63, 1 year 252. ${n.unpriced && n.unpriced.length ? 'No price history for ' + esc(n.unpriced.join(', ')) + ' (delisted or renamed); left out. ' : ''}Prices: daily closes from Yahoo Finance, through ${esc(fmt(tm.asOf))}. How well trades were timed in the past says nothing certain about the future, and this is not investment advice.`;
   drawTiming(); tmList();
 }
 function tmList() {
@@ -1016,86 +1022,85 @@ function tmList() {
   document.querySelectorAll('#tmSide button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.s === tmS)));
   $('#tmList').innerHTML = L.slice(0, tmN).map(tmRow).join('');
   const what = tmS > 0 ? 'purchase' : tmS < 0 ? 'sale' : 'trade';
-  $('#tmCount').innerHTML = L.length ? `${esc(plural(L.length, what))}${tmO === 'new' ? '' : ' judged'}, ${esc(tmO === 'best' ? 'best timed first' : tmO === 'worst' ? 'worst timed first' : 'newest first')}. ▲ well timed, ▼ badly timed: points the stock moved the way the trade bet, against the S&amp;P 500, ${esc(tmWhen())}. Prices are the close on the trade date.` : `No ${what}s ${tmO === 'new' ? '' : 'judged '}in this period.`;
+  $('#tmCount').innerHTML = L.length ? `${esc(plural(L.length, what))}${tmO === 'new' ? '' : ' judged'}, ${esc(tmO === 'best' ? 'best timed first' : tmO === 'worst' ? 'worst timed first' : 'newest first')}. ${tmKeyText()}` : `No ${what}s ${tmO === 'new' ? '' : 'judged '}in this period.`;
   $('#tmMore').hidden = L.length <= tmN;
   $('#tmMore').textContent = `Show more (${L.length - Math.min(tmN, L.length)} left)`;
 }
-// The chart: two panels, stocks bought and stocks sold, on one scale. Each bar is the average gain from
-// the timing at one of the five windows: how far a purchase's stock then beat the S&P 500, or a sale's
-// stock then fell behind it (the loss avoided). Above 0, the timing paid.
+// The chart: for each window, the outcome of the purchases and of the sales, side by side, in points
+// against the S&P 500. Above 0 is always a good outcome: a purchase whose stock then did better than the
+// S&P 500, or a sale whose stock then did worse (a loss avoided).
 const WS = {5: '1W', 21: '1M', 63: '3M', 126: '6M', 252: '1Y'};
-const TM_SIDES = [[1, 'buy', 'Stocks bought', 'Above 0: the stock then beat the S&P 500'], [-1, 'sell', 'Stocks sold', 'Above 0: the stock then fell behind the S&P 500']];
-const tmBars = () => { const D = tmIn(); return TM_SIDES.map(([side, k, name, sub]) => ({side, k, name, sub, B: tm.win.map(w => ({w, st: tmStat(D, side, w)}))})); };
-function tmSays(side, v) {   // a bar's average, in words
-  const by = ptsA(v);
-  return side > 0 ? (v >= 0 ? `the stocks then beat the S&P 500 by ${by}` : `the stocks then trailed the S&P 500 by ${by}`)
-    : (v >= 0 ? `the stocks then fell behind the S&P 500 by ${by}, a loss avoided` : `the stocks then beat the S&P 500 by ${by}, a gain missed`);
+const TM_SIDES = [[1, 'buy', 'Purchases'], [-1, 'sell', 'Sales']];
+const tmBars = () => { const D = tmIn(); return tm.win.map(w => ({w, S: TM_SIDES.map(([side, k, name]) => { const st = tmStat(D, side, w); return {side, k, name, st, v: st ? st.edge : null}; })})); };
+function tmSays(side, v) {   // an outcome, in words: v is points gained (+) or lost (−) against the S&P 500
+  return side > 0 ? (v >= 0 ? `a good outcome: the stocks then did ${ptsA(v)} better than the S&P 500` : `a poor outcome: the stocks then did ${ptsA(v)} worse than the S&P 500`)
+    : (v >= 0 ? `a good outcome: the stocks then did ${ptsA(v)} worse than the S&P 500, a loss avoided` : `a poor outcome: the stocks then did ${ptsA(v)} better than the S&P 500, a gain missed`);
 }
 function drawTiming() {
   const fig = $('#tmFig'), s = $('#tmSvg'), W = fig.clientWidth, narrow = W < 600;
   $('#tipT').style.display = 'none'; tmM = null;
   if (!tm || !W || $('#timing').hidden) { s.innerHTML = ''; return; }
-  const tr = tmB === 'trade', P = tmBars();
-  $('#tmTitle').textContent = `Points gained by the timing against the S&P 500, after each ${tr ? 'trade' : 'report'}`;
-  const ph = narrow ? 240 : 310, gap = 20, H = narrow ? 2 * ph + gap : ph;
-  if (fig.style.height !== H + 'px') fig.style.height = H + 'px';
-  if (!P.some(p => p.B.some(b => b.st))) { s.innerHTML = `<text class="tick" x="${f1(W / 2)}" y="60" text-anchor="middle">No trades in this period are old enough to judge.</text>`; $('#tmTable').innerHTML = ''; $('#tmNote').textContent = ''; return; }
-  const left = 44, colGap = 36, pw = narrow ? W - left - 4 : (W - left - colGap - 4) / 2, head = 50, foot = narrow ? 28 : 44;
+  const tr = tmB === 'trade', G = tmBars();
+  $('#tmTitle').textContent = `Did the trades pay off? Outcome against the S&P 500 after each ${tr ? 'trade' : 'report'}`;
+  const H = narrow ? 290 : 330; if (fig.style.height !== H + 'px') fig.style.height = H + 'px';
+  if (!G.some(g => g.S.some(b => b.st))) { s.innerHTML = `<text class="tick" x="${f1(W / 2)}" y="60" text-anchor="middle">No trades in this period are old enough to judge.</text>`; $('#tmTable').innerHTML = ''; $('#tmNote').textContent = ''; return; }
+  const left = 44, right = 6, top = 34, bottom = H - (narrow ? 30 : 48), pw = W - left - right, gw = pw / G.length;
+  const bw = Math.min(30, gw * .26), sep = Math.min(8, gw * .06);
   let lo = 0, hi = 0;
-  for (const p of P) for (const b of p.B) if (b.st) { lo = Math.min(lo, b.st.edge); hi = Math.max(hi, b.st.edge); }
-  const pad = (hi - lo) * .14 || 1; if (lo < 0) lo -= pad; if (hi > 0) hi += pad;   // room for the value labels
+  for (const g of G) for (const b of g.S) if (b.v != null) { lo = Math.min(lo, b.v); hi = Math.max(hi, b.v); }
+  const pad = (hi - lo) * .1 || 1; if (lo < 0) lo -= pad; if (hi > 0) hi += pad;
   const raw = (hi - lo) / 4 || 1, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(v => v >= raw) || 10 * mag;
   const y0 = Math.floor(lo / step) * step, y1 = Math.ceil(hi / step) * step || step;
-  let bg = '', grid = '', marks = '', over = '';
+  const Y = v => bottom - (v - y0) / (y1 - y0) * (bottom - top), yz = Y(0);
+  let bg = '', grid = `<text class="tick" x="${left}" y="14">Points gained (+) or lost (−) against the S&amp;P 500</text>`, marks = '', over = '';
+  for (let v = y0; v <= y1 + step / 2; v += step) {
+    const y = f1(Y(v)), zero = Math.abs(v) < step / 100;
+    if (!zero) grid += `<line class="grid" x1="${left}" x2="${f1(W - right)}" y1="${y}" y2="${y}"/>`;
+    grid += `<text class="tick" x="${left - 6}" y="${f1(+y + 4)}" text-anchor="end">${zero ? '0' : (v > 0 ? '+' : '−') + +Math.abs(v).toFixed(1)}</text>`;
+  }
   const hits = [];
-  P.forEach((p, pi) => {
-    const ox = narrow ? left : left + pi * (pw + colGap), oy = narrow ? pi * (ph + gap) : 0;
-    const top = oy + head, bottom = oy + ph - foot, Y = v => bottom - (v - y0) / (y1 - y0) * (bottom - top), yz = Y(0);
-    over += `<text class="tm-h" x="${f1(ox)}" y="${oy + 16}">${esc(p.name)}</text><text class="tick" x="${f1(ox)}" y="${oy + 35}">${esc(p.sub)}</text>`;
-    for (let v = y0; v <= y1 + step / 2; v += step) {
-      const y = f1(Y(v)), zero = Math.abs(v) < step / 100;
-      if (!zero) grid += `<line class="grid" x1="${f1(ox)}" x2="${f1(ox + pw)}" y1="${y}" y2="${y}"/>`;
-      if (pi === 0 || narrow) grid += `<text class="tick" x="${f1(ox - 6)}" y="${f1(+y + 4)}" text-anchor="end">${zero ? '0' : (v > 0 ? '+' : '−') + +Math.abs(v).toFixed(1)}</text>`;
-    }
-    const slot = pw / p.B.length, bw = Math.min(46, slot * .58);
-    p.B.forEach((b, i) => {
-      const cx = ox + slot * (i + .5), sel = b.w === tmW, j = hits.length;
-      if (sel) bg += `<rect class="selbg" x="${f1(cx - slot / 2 + 3)}" y="${top - 8}" width="${f1(slot - 6)}" height="${f1(bottom - top + 34)}" rx="10"/>`;
-      if (b.st) {
-        const v = b.st.edge, y = Y(v), up = v >= 0;
-        marks += rr(cx - bw / 2, up ? y : yz, bw, Math.abs(y - yz), up ? 4 : 0, up ? 0 : 4, `m-${p.k}${b.st.n < TM_MIN ? ' tm-few' : ''}`);
-        over += `<text class="tm-v${sel ? ' on' : ''}" x="${f1(cx)}" y="${f1(up ? y - 6 : y + 15)}" text-anchor="middle">${esc(ptsS(v).replace(' pts', ''))}</text>`;
-      } else over += `<text class="tick" x="${f1(cx)}" y="${f1(yz - 6)}" text-anchor="middle">–</text>`;
-      over += `<text class="tick${sel ? ' on' : ''}" x="${f1(cx)}" y="${f1(bottom + 18)}" text-anchor="middle">${WS[b.w]}</text>`;
-      if (!narrow) over += `<text class="tick" x="${f1(cx)}" y="${f1(bottom + 35)}" text-anchor="middle" style="font-size:12px">${b.st ? esc(plural(b.st.n, 'trade')) : 'too soon'}</text>`;
-      over += `<rect data-t="${j}" x="${f1(cx - slot / 2)}" y="${top - 8}" width="${f1(slot)}" height="${f1(bottom - top + foot + 8)}" fill="transparent" style="cursor:pointer"/>`;
-      hits.push({p, b, x: cx, y: b.st ? Math.min(Y(b.st.edge), yz) : yz, slot, top, bottom});
+  G.forEach((g, i) => {
+    const cx = left + gw * (i + .5), sel = g.w === tmW;
+    if (sel) bg += `<rect class="selbg" x="${f1(cx - gw / 2 + 3)}" y="${top - 8}" width="${f1(gw - 6)}" height="${f1(bottom - top + (narrow ? 28 : 44))}" rx="10"/>`;
+    g.S.forEach((b, k) => {
+      const x = k ? cx + sep / 2 : cx - sep / 2 - bw, mid = x + bw / 2;
+      if (b.v != null) {
+        const y = Y(b.v), up = b.v >= 0;
+        marks += rr(x, up ? y : yz, bw, Math.abs(y - yz), up ? 4 : 0, up ? 0 : 4, `m-${b.k}${b.st.n < TM_MIN ? ' tm-few' : ''}`);
+        if (!narrow || sel) {   // the value at the bar's end, set outward from the pair
+          const ly = Math.max(top + 4, Math.min(bottom - 2, y + 4));
+          over += `<text class="tm-v${sel ? ' on' : ''}" x="${f1(k ? x + bw + 4 : x - 4)}" y="${f1(ly)}" text-anchor="${k ? 'start' : 'end'}">${esc(ptsS(b.v).replace(' pts', ''))}</text>`;
+        }
+      } else over += `<text class="tick" x="${f1(mid)}" y="${f1(yz - 5)}" text-anchor="middle">–</text>`;
+      over += `<rect data-t="${hits.length}" x="${f1(k ? cx : cx - gw / 2)}" y="${top - 8}" width="${f1(gw / 2)}" height="${f1(bottom - top + (narrow ? 28 : 44))}" fill="transparent" style="cursor:pointer"/>`;
+      hits.push({w: g.w, b, x: mid, y: b.v != null ? Math.min(Y(b.v), yz) : yz, cx, gw, top, bottom, narrow});
     });
-    grid += `<line class="axis0" x1="${f1(ox)}" x2="${f1(ox + pw)}" y1="${f1(yz)}" y2="${f1(yz)}"/>`;
+    over += `<text class="tick${sel ? ' on' : ''}" x="${f1(cx)}" y="${f1(bottom + 18)}" text-anchor="middle">${WS[g.w]}</text>`;
+    if (!narrow) over += `<text class="tick" x="${f1(cx)}" y="${f1(bottom + 35)}" text-anchor="middle" style="font-size:12px">${g.S.some(b => b.st) ? esc(g.S.map(b => `${b.st ? b.st.n : 0} ${b.side > 0 ? 'bought' : 'sold'}`).join(' · ')) : 'too soon'}</text>`;
   });
-  // the zero line goes over the bars, so each bar sits on it
-  s.innerHTML = bg + grid.replace(/<line class="axis0"[^>]*>/g, '') + marks + (grid.match(/<line class="axis0"[^>]*>/g) || []).join('') + `<rect id="tmHov" class="tm-hov" rx="10" style="display:none"/>` + over;
-  const few = P.some(p => p.B.some(b => b.st && b.st.n < TM_MIN));
+  s.innerHTML = bg + grid + marks + `<line class="axis0" x1="${left}" x2="${f1(W - right)}" y1="${f1(yz)}" y2="${f1(yz)}"/><rect id="tmHov" class="tm-hov" rx="10" style="display:none"/>` + over;
+  const few = G.some(g => g.S.some(b => b.st && b.st.n < TM_MIN));
   const lag = tr ? median(tmIn().filter(x => x.f && x.p).map(x => (pd(x.f) - pd(x.d)) / DAY)) : null;
-  s.setAttribute('aria-label', `Points gained by the timing against the S&P 500, ${tmWhen()}: ${P.map(p => { const b = p.B.find(b => b.w === tmW); return `${p.name.toLowerCase()} ${b && b.st ? ptsS(b.st.edge) : 'none this old'}`; }).join(', ')}. Above 0 means well timed.`);
-  $('#tmNote').textContent = `Each bar averages the trades in this period that are old enough to judge, measured from ${tr ? 'the close on the trade date' : 'the first trading day after the report'}. Above 0, the timing paid: a purchase whose stock then beat the S&P 500, or a sale whose stock then fell behind it. ${few ? 'Pale bars average fewer than 10 trades, so luck can easily decide them. ' : ''}${lag != null ? `Reports came a median ${plural(Math.round(lag), 'day')} after the trade. ` : ''}Hover over or tap a bar for details; tapping also uses that time for the figures above and the list below.`;
-  $('#tmTable').innerHTML = `<thead><tr><th>After ${esc(tmFrom())}</th>${P.map(p => `<th class="num">${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${tm.win.map((w, i) => `<tr><td>${esc(WL[w])}</td>${P.map(p => { const st = p.B[i].st; return `<td class="num">${st ? `${esc(ptsS(st.edge))} <span class="nm">(${esc(st.hit)} of ${esc(plural(st.n, 'trade'))} well timed)</span>` : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
+  const g0 = G.find(g => g.w === tmW);
+  s.setAttribute('aria-label', `Outcome against the S&P 500, ${tmWhen()}, above 0 is good: ${g0.S.map(b => `${b.name.toLowerCase()} ${b.v == null ? 'none this old' : ptsS(b.v)}`).join('; ')}.`);
+  $('#tmNote').textContent = `Above 0 is a good outcome, below 0 a poor one. A good buy: the stock then did better than the S&P 500. A good sale: the stock then did worse than the S&P 500, so selling it avoided a loss. Each bar averages the trades in this period that are old enough to judge, measured from ${tr ? 'the close on the trade date' : 'the first trading day after the report'}. ${few ? 'Pale bars average fewer than 10 trades, so luck can easily decide them. ' : ''}${lag != null ? `Reports came a median ${plural(Math.round(lag), 'day')} after the trade. ` : ''}Hover over or tap a bar for details; tapping also uses that time for the figures above and the list below.`;
+  $('#tmTable').innerHTML = `<thead><tr><th>After ${esc(tmFrom())}</th>${TM_SIDES.map(([, , name]) => `<th class="num">${esc(name)}</th>`).join('')}</tr></thead><tbody>${G.map(g => `<tr><td>${esc(WL[g.w])}</td>${g.S.map(b => `<td class="num">${b.st ? `${esc(ptsS(b.v))} <span class="nm">(${esc(b.st.hit)} of ${esc(plural(b.st.n, 'trade'))} good)</span>` : '—'}</td>`).join('')}</tr>`).join('')}</tbody>`;
   tmM = {hits};
   if (tmI != null && tmI < hits.length) tmShow(tmI); else tmI = null;
 }
 function tmShow(j) {
   if (!tmM) return;
   j = Math.max(0, Math.min(tmM.hits.length - 1, j)); tmI = j;
-  const {p, b, x, y, slot, top, bottom} = tmM.hits[j], st = b.st, hv = $('#tmHov');
-  if (hv) { hv.setAttribute('x', f1(x - slot / 2 + 3)); hv.setAttribute('y', top - 8); hv.setAttribute('width', f1(slot - 6)); hv.setAttribute('height', f1(bottom - top + 34)); hv.style.display = ''; }
-  const head = `${p.name}, ${WL[b.w]} after ${tmFrom()}`;
-  const body = st ? `${ptsS(st.edge)} on average: ${tmSays(p.side, st.edge)}.` : 'No trades in this period are this old yet.';
-  showTip($('#tipT'), $('#tmFig'), x, y, `<b>${esc(head)}</b><br>${esc(body)}${st ? `<div class="d">${esc(st.hit)} of ${esc(plural(st.n, p.side > 0 ? 'purchase' : 'sale'))} well timed${st.n < TM_MIN ? '. So few can easily be luck.' : ''}</div>` : ''}`);
+  const {w, b, x, y, cx, gw, top, bottom, narrow} = tmM.hits[j], st = b.st, hv = $('#tmHov');
+  if (hv) { hv.setAttribute('x', f1(cx - gw / 2 + 3)); hv.setAttribute('y', top - 8); hv.setAttribute('width', f1(gw - 6)); hv.setAttribute('height', f1(bottom - top + (narrow ? 28 : 44))); hv.style.display = ''; }
+  const head = `${b.name}, ${WL[w]} after ${tmFrom()}`;
+  const body = st ? `${ptsS(b.v)} on average, ${tmSays(b.side, b.v)}.` : 'No trades in this period are this old yet.';
+  showTip($('#tipT'), $('#tmFig'), x, y, `<b>${esc(head)}</b><br>${esc(body)}${st ? `<div class="d">${esc(st.hit)} of ${esc(plural(st.n, b.side > 0 ? 'purchase' : 'sale'))} had a good outcome${st.n < TM_MIN ? '. So few can easily be luck.' : ''}</div>` : ''}`);
   $('#tmLive').textContent = `${head}: ${body}`;
 }
 function tmPoint(e) { const el = e.target.closest('[data-t]'); if (el) tmShow(+el.dataset.t); else tmHide(); }
 function tmHide() { const hv = $('#tmHov'); if (hv) hv.style.display = 'none'; $('#tipT').style.display = 'none'; tmI = null; }
-function tmPick(j) { const h = tmM && tmM.hits[j]; if (!h || h.b.w === tmW) return; tmW = h.b.w; tmN = 12; tmI = j; renderTiming(); }
+function tmPick(j) { const h = tmM && tmM.hits[j]; if (!h || h.w === tmW) return; tmW = h.w; tmN = 12; tmI = j; renderTiming(); }
 
 // ---- activity: period stats and the buy/sell bar chart
 function renderStats() {
