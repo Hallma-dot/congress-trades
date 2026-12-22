@@ -1,3 +1,4 @@
 [
+{"investor":"john-james","owner":"SP","asset":"Anthropic, PBC - Class A Common Stock","ticker":"ANT","assetType":"ST","txType":"P","action":"buy","instrument":"stock","txDate":"2026-11-19","notifDate":"2026-11-19","filed":"2026-12-18","lagDays":29,"amountLow":1001.0,"amountHigh":15000.0,"amountText":"$1,001 - $15,000","status":"New","docId":"20036884","docUrl":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20036884.pdf","id":"20036884-1"},
 {"investor":"john-james","owner":"SP","asset":"Space Exploration Technologies Corp.","ticker":"SPCX","assetType":"OT","txType":"P","action":"buy","instrument":"other","txDate":"2026-06-12","notifDate":"2026-06-12","filed":"2026-07-12","lagDays":30,"amountLow":15001.0,"amountHigh":50000.0,"amountText":"$15,001 - $50,000","description":"Purchase of SPCX public stock.","status":"New","docId":"20034949","docUrl":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20034949.pdf","id":"20034949-1"}
 ]
